@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="id">
 <head>
   <meta charset="UTF-8" />
@@ -2344,6 +2344,68 @@
       break-before: page;
       page-break-before: always;
     }
+    .ekis-cover {
+      min-height: 256mm;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      text-align: center;
+      padding: 16mm 10mm;
+      border: 2px solid #0F2744;
+      outline: 1px solid #B8892D;
+      outline-offset: -6px;
+    }
+    .ekis-cover-title {
+      font-family: var(--font-display);
+      font-size: 22px;
+      font-weight: 800;
+      color: #0F2744;
+      line-height: 1.4;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .ekis-cover-emblem {
+      width: 132px;
+      height: 132px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #0F2744;
+    }
+    .ekis-cover-emblem img { max-width: 100%; max-height: 100%; object-fit: contain; }
+    .ekis-cover-identity {
+      width: 100%;
+      max-width: 440px;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 13.5px;
+      margin: 10px auto;
+    }
+    .ekis-cover-identity td { padding: 5px 6px; font-weight: 700; color: #0F172A; }
+    .ekis-cover-footer {
+      font-family: var(--font-display);
+      font-size: 13px;
+      font-weight: 800;
+      color: #0F2744;
+      line-height: 1.5;
+    }
+    .ekis-cover-addr { font-family: var(--font-sans); font-size: 10.5px; font-weight: 500; color: #334155; margin-top: 6px; line-height: 1.45; }
+    .id-table { width: 100%; border-collapse: collapse; font-size: 11px; margin-bottom: 10px; }
+    .id-table td { padding: 3px 5px; vertical-align: top; }
+    .id-table td.no { width: 24px; font-weight: 700; }
+    .id-table td.sub { width: 22px; }
+    .id-table td.lbl { width: 34%; color: #1E293B; }
+    .id-table td.sep { width: 12px; text-align: center; }
+    .id-table td.val { font-weight: 600; color: #0F172A; }
+    .concl-box { border: 1px solid #64748B; padding: 8px 10px; min-height: 54px; margin-bottom: 10px; white-space: pre-wrap; font-size: 11px; }
+    .score-highlight-grid { display: grid; grid-template-columns: 1.35fr 0.65fr; gap: 12px; margin: 12px 0 14px; align-items: stretch; }
+    .score-big-box { border: 2px solid #0F2744; padding: 10px 12px; display: flex; flex-direction: column; justify-content: center; gap: 6px; background: #F8FAFC; }
+    .score-big-row { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px dashed #CBD5E1; padding-bottom: 5px; }
+    .score-big-row:last-child { border-bottom: none; padding-bottom: 0; }
+    .ttd-3-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 18px; text-align: center; font-size: 11px; break-inside: avoid; }
+    .ttd-center-block { text-align: center; font-size: 11px; margin-top: 18px; break-inside: avoid; }
+
     @media (max-width: 767px) {
       .report-paper {
         padding: 14px;
@@ -2447,7 +2509,7 @@
         </div>
 
         <div class="login-brand-footer">
-          Aplikasi Ekisku ver 1.0 ini dikembangkan oleh Kardiyono, S.Pd., M.Pd.
+          Aplikasi Ekis-ku ini dikembangkan oleh Kardiyono, SPd., M.Pd.
         </div>
       </aside>
 
@@ -2503,7 +2565,7 @@
 
           <div class="login-security-note">
             <span id="login-shield-icon"></span>
-            <span>Seluruh sesi dilindungi enkripsi hash, verifikasi role sisi server, dan pencatatan jejak audit (Activity Log).</span>
+            <span>Ekis-ku Ver. 1.0</span>
           </div>
         </div>
       </main>
@@ -2920,6 +2982,7 @@
           const s = String(status || '').toUpperCase();
           const map = {
             ADMIN: { cls: 'badge-navy', label: 'Administrator' },
+            PENGAWAS: { cls: 'badge-gold', label: 'Pengawas Sekolah' },
             OPERATOR: { cls: 'badge-teal', label: 'Operator Sekolah' },
             ACTIVE: { cls: 'badge-success', label: 'Aktif' },
             INACTIVE: { cls: 'badge-neutral', label: 'Nonaktif' },
@@ -3480,6 +3543,23 @@
             ]
           }
         ],
+        PENGAWAS: [
+          {
+            section: 'Pengawasan & Penilaian',
+            items: [
+              { route: 'admin-dashboard', label: 'Dashboard Pengawas', icon: 'dashboard', live: true },
+              { route: 'monitoring', label: 'Monitoring Evaluasi', icon: 'barChart', live: true },
+              { route: 'verifications', label: 'Verifikasi & Skor 1–5', icon: 'checkCircle', live: true }
+            ]
+          },
+          {
+            section: 'Laporan & Akun',
+            items: [
+              { route: 'report-preview', label: 'Laporan EKiS & Cetak PDF', icon: 'printer', live: true },
+              { route: 'profile', label: 'Profil Pengguna', icon: 'user', live: true }
+            ]
+          }
+        ],
         OPERATOR: [
           {
             section: 'Utama',
@@ -3507,31 +3587,31 @@
       };
 
       const ROUTE_META = {
-        'admin-dashboard': { title: 'Dashboard Admin', section: 'Utama & Monitoring', roles: ['ADMIN'] },
+        'admin-dashboard': { title: 'Dashboard Utama', section: 'Utama & Monitoring', roles: ['ADMIN', 'PENGAWAS'] },
         'operator-dashboard': { title: 'Dashboard Sekolah', section: 'Utama', roles: ['OPERATOR'] },
         'schools': { title: 'Master Sekolah', section: 'Master Data', roles: ['ADMIN'] },
-        'school-detail': { title: 'Profil & Data Sekolah', section: 'Pengisian EKiS 2026', roles: ['ADMIN', 'OPERATOR'] },
+        'school-detail': { title: 'Profil & Data Sekolah', section: 'Pengisian EKiS 2026', roles: ['ADMIN', 'PENGAWAS', 'OPERATOR'] },
         'operators': { title: 'Manajemen Operator', section: 'Master Data', roles: ['ADMIN'] },
         'supplement-forms': { title: 'Lampiran 2 & Lampiran 3', section: 'Pengisian EKiS 2026', roles: ['ADMIN', 'OPERATOR'] },
         'master-aspects': { title: 'Master Aspek', section: 'Instrumen EKiS 2026', roles: ['ADMIN'] },
         'master-dimensions': { title: 'Master Dimensi', section: 'Instrumen EKiS 2026', roles: ['ADMIN'] },
         'master-indicators': { title: 'Master Indikator (40)', section: 'Instrumen EKiS 2026', roles: ['ADMIN'] },
         'master-billings': { title: 'Master Tagihan', section: 'Instrumen EKiS 2026', roles: ['ADMIN'] },
-        'evaluation-form': { title: 'Form Evaluasi (40 Indikator)', section: 'Pengisian EKiS 2026', roles: ['ADMIN', 'OPERATOR'] },
+        'evaluation-form': { title: 'Form Evaluasi (40 Indikator)', section: 'Pengisian EKiS 2026', roles: ['ADMIN', 'PENGAWAS', 'OPERATOR'] },
         'document-upload': { title: 'Upload & Dokumen Bukti', section: 'Pengisian EKiS 2026', roles: ['ADMIN', 'OPERATOR'] },
-        'monitoring': { title: 'Monitoring Evaluasi', section: 'Utama & Monitoring', roles: ['ADMIN'] },
-        'verifications': { title: 'Verifikasi Pengajuan', section: 'Utama & Monitoring', roles: ['ADMIN'] },
-        'verification-detail': { title: 'Detail Verifikasi Sekolah', section: 'Utama & Monitoring', roles: ['ADMIN'] },
-        'report-preview': { title: 'Laporan & Cetak PDF', section: 'Laporan & Sistem', roles: ['ADMIN', 'OPERATOR'] },
+        'monitoring': { title: 'Monitoring Evaluasi', section: 'Utama & Monitoring', roles: ['ADMIN', 'PENGAWAS'] },
+        'verifications': { title: 'Verifikasi Pengajuan', section: 'Utama & Monitoring', roles: ['ADMIN', 'PENGAWAS'] },
+        'verification-detail': { title: 'Detail Verifikasi Sekolah', section: 'Utama & Monitoring', roles: ['ADMIN', 'PENGAWAS'] },
+        'report-preview': { title: 'Laporan & Cetak PDF', section: 'Laporan & Sistem', roles: ['ADMIN', 'PENGAWAS', 'OPERATOR'] },
         'settings': { title: 'Pengaturan Aplikasi', section: 'Laporan & Sistem', roles: ['ADMIN'] },
         'activity-log': { title: 'Activity Log', section: 'Laporan & Sistem', roles: ['ADMIN'] },
-        'profile': { title: 'Profil Pengguna', section: 'Akun', roles: ['ADMIN', 'OPERATOR'] }
+        'profile': { title: 'Profil Pengguna', section: 'Akun', roles: ['ADMIN', 'PENGAWAS', 'OPERATOR'] }
       };
 
       const Router = {
         getDefaultRoute: function () {
           if (!AppState.user) return 'login';
-          return AppState.user.role === 'ADMIN' ? 'admin-dashboard' : 'operator-dashboard';
+          return (AppState.user.role === 'ADMIN' || AppState.user.role === 'PENGAWAS') ? 'admin-dashboard' : 'operator-dashboard';
         },
 
         navigate: function (route, params) {
@@ -3631,16 +3711,17 @@
 
         renderDashboard: async function (container) {
           const f = this._filters;
+          const isAdmin = AppState.user.role === 'ADMIN';
           container.innerHTML =
             '<div class="page-header">' +
               '<div>' +
-                '<h1 class="page-title">Dashboard Administrator EKiS ' + escapeHtml(AppState.publicConfig.evaluation_year || '2026') + '</h1>' +
-                '<p class="page-desc">Statistik real-time progres pengisian, status pengajuan, grafik analitik, dan pemantauan satuan pendidikan.</p>' +
+                '<h1 class="page-title">' + (isAdmin ? 'Dashboard Administrator EKiS ' : 'Dashboard Pengawas Sekolah EKiS ') + escapeHtml(AppState.publicConfig.evaluation_year || '2026') + '</h1>' +
+                '<p class="page-desc">' + (isAdmin ? 'Statistik real-time progres pengisian, status pengajuan, grafik analitik, dan pemantauan seluruh satuan pendidikan.' : 'Statistik real-time progres pengisian, verifikasi, dan penilaian sekolah binaan Anda.') + '</p>' +
               '</div>' +
               '<div class="page-actions">' +
                 '<button type="button" class="btn btn-secondary" id="btn-adm-refresh">' + Icons.get('refresh', 16) + '<span>Segarkan</span></button>' +
                 '<button type="button" class="btn btn-secondary" id="btn-adm-go-mon">' + Icons.get('barChart', 16) + '<span>Monitoring Lengkap</span></button>' +
-                '<button type="button" class="btn btn-teal" id="btn-adm-init-db">' + Icons.get('database', 16) + '<span>Verifikasi / Init DB</span></button>' +
+                (isAdmin ? '<button type="button" class="btn btn-teal" id="btn-adm-init-db">' + Icons.get('database', 16) + '<span>Verifikasi / Init DB</span></button>' : '') +
               '</div>' +
             '</div>' +
             '<div class="filter-bar" id="adm-filter-bar">' +
@@ -3674,25 +3755,28 @@
             AdminViews.renderDashboard(container);
           });
 
-          document.getElementById('btn-adm-init-db').addEventListener('click', async function () {
-            const ok = await UI.confirm({
-              title: 'Verifikasi & Inisialisasi Database',
-              message: 'Sistem akan memverifikasi 17 sheet database Google Sheets, folder root Google Drive, dan melengkapi setting atau instrumen EKiS 2026 yang kosong tanpa menghapus data yang sudah ada. Lanjutkan?',
-              confirmText: 'Ya, Jalankan'
-            });
-            if (!ok) return;
+          const initDbBtn = document.getElementById('btn-adm-init-db');
+          if (initDbBtn) {
+            initDbBtn.addEventListener('click', async function () {
+              const ok = await UI.confirm({
+                title: 'Verifikasi & Inisialisasi Database',
+                message: 'Sistem akan memverifikasi 17 sheet database Google Sheets, folder root Google Drive, dan melengkapi setting atau instrumen EKiS 2026 yang kosong tanpa menghapus data yang sudah ada. Lanjutkan?',
+                confirmText: 'Ya, Jalankan'
+              });
+              if (!ok) return;
 
-            UI.setGlobalLoading(true, 'Memverifikasi 17 sheet database...');
-            try {
-              const res = await ApiClient.call('SYSTEM.INIT_DATABASE', {});
-              Toast.success(res.message || 'Database berhasil diverifikasi.', 'Database Siap');
-              await AdminViews.loadDashboardData(container);
-            } catch (err) {
-              Toast.error((err && err.message) || 'Gagal menginisialisasi database.');
-            } finally {
-              UI.setGlobalLoading(false);
-            }
-          });
+              UI.setGlobalLoading(true, 'Memverifikasi 17 sheet database...');
+              try {
+                const res = await ApiClient.call('SYSTEM.INIT_DATABASE', {});
+                Toast.success(res.message || 'Database berhasil diverifikasi.', 'Database Siap');
+                await AdminViews.loadDashboardData(container);
+              } catch (err) {
+                Toast.error((err && err.message) || 'Gagal menginisialisasi database.');
+              } finally {
+                UI.setGlobalLoading(false);
+              }
+            });
+          }
 
           await this.loadDashboardData(container, true);
         },
@@ -4375,7 +4459,7 @@
           const u = AppState.user;
           if (!u) return;
           const initials = getInitials(u.full_name || u.username);
-          const roleLabel = u.role === 'ADMIN' ? 'Administrator' : 'Operator Sekolah';
+          const roleLabel = u.role === 'ADMIN' ? 'Administrator' : (u.role === 'PENGAWAS' ? 'Pengawas Sekolah' : 'Operator Sekolah');
 
           document.getElementById('sidebar-avatar').textContent = initials;
           document.getElementById('sidebar-user-name').textContent = u.full_name || u.username;
@@ -5412,7 +5496,7 @@
             const d = res.data;
             const s = d.school;
             const ref = d.references || {};
-            const canEdit = d.can_edit !== false;
+            const canEdit = d.can_edit !== false && AppState.user.role !== 'PENGAWAS';
             const lockedAttr = canEdit ? '' : ' disabled';
             const masterLockedAttr = (isAdmin && canEdit) ? '' : ' disabled';
 
@@ -5466,6 +5550,42 @@
                       '<div class="form-group"><label class="form-label">Nama Operator</label><input type="text" name="operator_name" class="form-control" value="' + escapeHtml(s.operator_name || '') + '"' + lockedAttr + ' /></div>' +
                       '<div class="form-group"><label class="form-label">Telepon / WA Operator</label><input type="text" name="operator_phone" class="form-control" value="' + escapeHtml(s.operator_phone || '') + '"' + lockedAttr + ' /></div>' +
                       '<div class="form-group"><label class="form-label">Email Operator</label><input type="email" name="operator_email" class="form-control" value="' + escapeHtml(s.operator_email || '') + '"' + lockedAttr + ' /></div>' +
+                    '</div>' +
+
+                    '<div class="form-section-title">Kelengkapan Identitas Laporan (Halaman 2 EKiS 2026)</div>' +
+                    '<div class="form-grid-3">' +
+                      '<div class="form-group"><label class="form-label">Desa / Kelurahan</label><input type="text" name="village" class="form-control" value="' + escapeHtml(s.village || '') + '"' + lockedAttr + ' /></div>' +
+                      '<div class="form-group"><label class="form-label">Nomor Faks.</label><input type="text" name="school_fax" class="form-control" value="' + escapeHtml(s.school_fax || '') + '"' + lockedAttr + ' /></div>' +
+                      '<div class="form-group"><label class="form-label">Website Sekolah</label><input type="text" name="school_website" class="form-control" value="' + escapeHtml(s.school_website || '') + '" placeholder="https://..."' + lockedAttr + ' /></div>' +
+                    '</div>' +
+                    '<div class="form-grid-3">' +
+                      '<div class="form-group"><label class="form-label">Status Kepsek (PNS/Non-PNS)</label><input type="text" name="headmaster_pns_status" class="form-control" value="' + escapeHtml(s.headmaster_pns_status || 'PNS') + '"' + lockedAttr + ' /></div>' +
+                      '<div class="form-group"><label class="form-label">Pangkat / Gol. Ruang / TMT Kepsek</label><input type="text" name="headmaster_rank" class="form-control" value="' + escapeHtml(s.headmaster_rank || '') + '" placeholder="Pembina Utama Muda / IV-c / ..."' + lockedAttr + ' /></div>' +
+                      '<div class="form-group"><label class="form-label">Jabatan Fungsional Kepsek</label><input type="text" name="headmaster_functional_title" class="form-control" value="' + escapeHtml(s.headmaster_functional_title || 'Guru') + '"' + lockedAttr + ' /></div>' +
+                      '<div class="form-group"><label class="form-label">NUPTK Kepala Sekolah</label><input type="text" name="headmaster_nuptk" class="form-control" value="' + escapeHtml(s.headmaster_nuptk || '') + '"' + lockedAttr + ' /></div>' +
+                      '<div class="form-group"><label class="form-label">TMT sebagai Kepala Sekolah</label><input type="text" name="headmaster_tmt_ks" class="form-control" value="' + escapeHtml(s.headmaster_tmt_ks || '') + '" placeholder="01 Januari 2020"' + lockedAttr + ' /></div>' +
+                      '<div class="form-group"><label class="form-label">TMT Kepsek di Sekolah Ini</label><input type="text" name="headmaster_tmt_here" class="form-control" value="' + escapeHtml(s.headmaster_tmt_here || '') + '" placeholder="01 Januari 2025"' + lockedAttr + ' /></div>' +
+                    '</div>' +
+                    '<div class="form-grid-4">' +
+                      '<div class="form-group"><label class="form-label">Nama Ketua Komite Sekolah</label><input type="text" name="committee_name" class="form-control" value="' + escapeHtml(s.committee_name || '') + '"' + lockedAttr + ' /></div>' +
+                      '<div class="form-group"><label class="form-label">Telp. Komite Sekolah</label><input type="text" name="committee_phone" class="form-control" value="' + escapeHtml(s.committee_phone || '') + '"' + lockedAttr + ' /></div>' +
+                      '<div class="form-group"><label class="form-label">Tgl. Awal Pemantauan</label><input type="text" name="monitoring_start_date" class="form-control" value="' + escapeHtml(s.monitoring_start_date || '2 Januari 2026') + '"' + lockedAttr + ' /></div>' +
+                      '<div class="form-group"><label class="form-label">Tgl. Akhir Pemantauan</label><input type="text" name="monitoring_end_date" class="form-control" value="' + escapeHtml(s.monitoring_end_date || '31 Desember 2026') + '"' + lockedAttr + ' /></div>' +
+                    '</div>' +
+                    '<div class="form-section-title">Detail Penilai: Pengawas 1 &amp; Pengawas 2</div>' +
+                    '<div class="form-grid-4">' +
+                      '<div class="form-group"><label class="form-label">Pangkat/Gol. Pengawas 1</label><input type="text" name="supervisor_rank" class="form-control" value="' + escapeHtml(s.supervisor_rank || '') + '" placeholder="IV/c"' + lockedAttr + ' /></div>' +
+                      '<div class="form-group"><label class="form-label">Jabatan Pengawas 1</label><input type="text" name="supervisor_title" class="form-control" value="' + escapeHtml(s.supervisor_title || '') + '" placeholder="Pengawas Utama Muda"' + lockedAttr + ' /></div>' +
+                      '<div class="form-group"><label class="form-label">Unit Kerja Pengawas 1</label><input type="text" name="supervisor_unit" class="form-control" value="' + escapeHtml(s.supervisor_unit || 'Cabang Dinas Pendidikan Wilayah Sidoarjo') + '"' + lockedAttr + ' /></div>' +
+                      '<div class="form-group"><label class="form-label">Telp. Pengawas 1</label><input type="text" name="supervisor_phone" class="form-control" value="' + escapeHtml(s.supervisor_phone || '') + '"' + lockedAttr + ' /></div>' +
+                    '</div>' +
+                    '<div class="form-grid-3">' +
+                      '<div class="form-group"><label class="form-label">Nama Pengawas 2</label><input type="text" name="supervisor2_name" class="form-control" value="' + escapeHtml(s.supervisor2_name || '') + '"' + lockedAttr + ' /></div>' +
+                      '<div class="form-group"><label class="form-label">NIP Pengawas 2</label><input type="text" name="supervisor2_nip" class="form-control" value="' + escapeHtml(s.supervisor2_nip || '') + '"' + lockedAttr + ' /></div>' +
+                      '<div class="form-group"><label class="form-label">Pangkat/Gol. Pengawas 2</label><input type="text" name="supervisor2_rank" class="form-control" value="' + escapeHtml(s.supervisor2_rank || '') + '" placeholder="IV/e"' + lockedAttr + ' /></div>' +
+                      '<div class="form-group"><label class="form-label">Jabatan Pengawas 2</label><input type="text" name="supervisor2_title" class="form-control" value="' + escapeHtml(s.supervisor2_title || '') + '" placeholder="Pengawas Utama"' + lockedAttr + ' /></div>' +
+                      '<div class="form-group"><label class="form-label">Unit Kerja Pengawas 2</label><input type="text" name="supervisor2_unit" class="form-control" value="' + escapeHtml(s.supervisor2_unit || 'Cabang Dinas Pendidikan Wilayah Sidoarjo') + '"' + lockedAttr + ' /></div>' +
+                      '<div class="form-group"><label class="form-label">Telp. Pengawas 2</label><input type="text" name="supervisor2_phone" class="form-control" value="' + escapeHtml(s.supervisor2_phone || '') + '"' + lockedAttr + ' /></div>' +
                     '</div>' +
 
                     '<div class="form-section-title">Data Rombel &amp; Peserta Didik (Tersinkronisasi ke Lampiran 2 &amp; 3)</div>' +
@@ -5587,6 +5707,7 @@
               filterPlaceholder: 'Semua Role',
               filterOptions: [
                 { value: 'ADMIN', label: 'Administrator' },
+                { value: 'PENGAWAS', label: 'Pengawas Sekolah' },
                 { value: 'OPERATOR', label: 'Operator Sekolah' }
               ],
               filterFn: function (row, val) { return row.role === val; },
@@ -5707,7 +5828,7 @@
               '<form id="modal-user-form">' +
                 '<div class="form-grid-2">' +
                   '<div class="form-group"><label class="form-label">Username <span class="req">*</span></label><input type="text" name="username" class="form-control" value="' + escapeHtml(u.username || '') + '"' + (isEdit ? ' disabled' : ' required placeholder="operator.sman1"') + ' /></div>' +
-                  '<div class="form-group"><label class="form-label">Role <span class="req">*</span></label><select name="role" id="mu-role" class="form-select"><option value="OPERATOR"' + (u.role === 'OPERATOR' ? ' selected' : '') + '>Operator Sekolah</option><option value="ADMIN"' + (u.role === 'ADMIN' ? ' selected' : '') + '>Administrator</option></select></div>' +
+                  '<div class="form-group"><label class="form-label">Role <span class="req">*</span></label><select name="role" id="mu-role" class="form-select"><option value="OPERATOR"' + (u.role === 'OPERATOR' ? ' selected' : '') + '>Operator Sekolah</option><option value="PENGAWAS"' + (u.role === 'PENGAWAS' ? ' selected' : '') + '>Pengawas Sekolah</option><option value="ADMIN"' + (u.role === 'ADMIN' ? ' selected' : '') + '>Administrator</option></select></div>' +
                 '</div>' +
                 '<div class="form-group"><label class="form-label">Nama Lengkap <span class="req">*</span></label><input type="text" name="full_name" class="form-control" value="' + escapeHtml(u.full_name || '') + '" required /></div>' +
                 '<div class="form-grid-2">' +
@@ -8654,11 +8775,12 @@
                     '<div class="form-group">' +
                       '<label for="eval-self-score" class="form-label">Penilaian Mandiri Keterlaksanaan</label>' +
                       '<select id="eval-self-score" name="self_score" class="form-select"' + disAttr + '>' +
-                        '<option value="0"' + (curScore === 0 ? ' selected' : '') + '>-- Pilih Penilaian Mandiri (Opsional) --</option>' +
-                        '<option value="1"' + (curScore === 1 ? ' selected' : '') + '>1 — Belum Terlaksana / Perlu Pembinaan</option>' +
-                        '<option value="2"' + (curScore === 2 ? ' selected' : '') + '>2 — Mulai Berkembang / Sebagian Terlaksana</option>' +
-                        '<option value="3"' + (curScore === 3 ? ' selected' : '') + '>3 — Terlaksana Baik &amp; Terdokumentasi</option>' +
-                        '<option value="4"' + (curScore === 4 ? ' selected' : '') + '>4 — Sangat Baik / Unggul &amp; Berkelanjutan</option>' +
+                        '<option value="0"' + (curScore === 0 ? ' selected' : '') + '>-- Pilih Skor Keterlaksanaan Mandiri (1–5) --</option>' +
+                        '<option value="1"' + (curScore === 1 ? ' selected' : '') + '>1 — Sangat Kurang</option>' +
+                        '<option value="2"' + (curScore === 2 ? ' selected' : '') + '>2 — Kurang</option>' +
+                        '<option value="3"' + (curScore === 3 ? ' selected' : '') + '>3 — Cukup</option>' +
+                        '<option value="4"' + (curScore === 4 ? ' selected' : '') + '>4 — Baik</option>' +
+                        '<option value="5"' + (curScore === 5 ? ' selected' : '') + '>5 — Sangat Baik</option>' +
                       '</select>' +
                     '</div>' +
                     '<div class="form-group">' +
@@ -9887,7 +10009,7 @@
                   UI.statusBadge(sub.status || 'BELUM_DIMULAI') +
                   (isLocked ? '<span class="badge badge-gold">' + Icons.get('lock', 12) + ' Terkunci</span>' : '<span class="badge badge-neutral">Edit Terbuka</span>') +
                 '</div>' +
-                '<p>Progres ' + st.overall_progress_pct + '% &bull; Indikator Lengkap ' + st.completed_indicators + '/' + st.total_indicators + ' &bull; Bukti Wajib ' + st.uploaded_required_billings + '/' + st.total_required_billings + ' (' + st.total_documents + ' file)</p>' +
+                '<p>Progres ' + st.overall_progress_pct + '% &bull; Indikator Lengkap ' + st.completed_indicators + '/' + st.total_indicators + ' &bull; Jumlah Skor: <strong>' + ((d.score_summary && d.score_summary.total_score) || 0) + ' / ' + ((d.score_summary && d.score_summary.max_score) || 200) + ' (' + ((d.score_summary && d.score_summary.percentage) || 0) + '% — ' + escapeHtml((d.score_summary && d.score_summary.predicate) || 'Belum Dinilai') + ')</strong></p>' +
               '</div>' +
               '<div style="display:flex;gap:8px;flex-wrap:wrap;">' +
                 (!isFinalApproved && sub.status !== 'SEDANG_DIVERIFIKASI'
@@ -9899,7 +10021,7 @@
                 (!isFinalApproved
                   ? '<button type="button" class="btn btn-teal btn-sm" id="btn-vd-approve">' + Icons.get('checkCircle', 14) + '<span>Setujui &amp; Kunci Final</span></button>'
                   : '') +
-                (isLocked
+                (isLocked && AppState.user.role === 'ADMIN'
                   ? '<button type="button" class="btn btn-danger btn-sm" id="btn-vd-unlock">' + Icons.get('unlock', 14) + '<span>Buka Kunci</span></button>'
                   : '') +
               '</div>' +
@@ -9913,10 +10035,11 @@
             '</div>' +
 
             '<div class="tabs-bar">' +
-              '<button type="button" class="tab-btn" data-vd-tab="indicators">' + Icons.get('clipboard', 15) + '<span>1. Verifikasi 40 Indikator &amp; Dokumen</span></button>' +
+              '<button type="button" class="tab-btn" data-vd-tab="indicators">' + Icons.get('clipboard', 15) + '<span>1. Verifikasi 40 Indikator &amp; Skor 1–5</span></button>' +
               '<button type="button" class="tab-btn" data-vd-tab="profile">' + Icons.get('school', 15) + '<span>2. Profil &amp; Siswa</span></button>' +
               '<button type="button" class="tab-btn" data-vd-tab="supplements">' + Icons.get('table', 15) + '<span>3. Lampiran 2 (' + (d.competitions || []).length + ') &amp; Lampiran 3</span></button>' +
               '<button type="button" class="tab-btn" data-vd-tab="history">' + Icons.get('clock', 15) + '<span>4. Riwayat Status (' + (d.history || []).length + ')</span></button>' +
+              '<button type="button" class="tab-btn" data-vd-tab="conclusion">' + Icons.get('award', 15) + '<span>5. Kesimpulan &amp; Rekomendasi</span></button>' +
             '</div>' +
             '<div id="vd-tab-content"></div>';
 
@@ -10013,8 +10136,51 @@
                       '</tbody></table>') +
                 '</div>' +
               '</div>';
+          } else if (tab === 'conclusion') {
+            const sc = d.score_summary || { by_aspect: [] };
+            const sub = d.submission || {};
+            box.innerHTML =
+              '<div class="summary-strip">' +
+                '<div class="summary-box"><span>Indikator Dinilai</span><strong>' + (sc.scored_indicators || 0) + ' / ' + (sc.total_indicators || 40) + '</strong></div>' +
+                '<div class="summary-box"><span>Jumlah Skor (Maks ' + (sc.max_score || 200) + ')</span><strong>' + (sc.total_score || 0) + '</strong></div>' +
+                '<div class="summary-box"><span>Persentase</span><strong>' + (sc.percentage || 0) + '%</strong></div>' +
+                '<div class="summary-box"><span>Predikat Kinerja</span><strong>' + escapeHtml(sc.predicate || 'Belum Dinilai') + '</strong></div>' +
+              '</div>' +
+              '<div class="card">' +
+                '<div class="card-header"><div class="card-title">' + Icons.get('award', 18) + '<span>Isian Halaman Kesimpulan &amp; Rekomendasi (Sesuai LAPORAN.pdf)</span></div></div>' +
+                '<div class="card-body">' +
+                  '<div class="form-group"><label class="form-label">Kesimpulan tentang keunggulan yang utama</label><textarea id="vd-conc-str" class="form-textarea" style="min-height:90px;" placeholder="Uraikan keunggulan utama satuan pendidikan...">' + escapeHtml(sub.conclusion_strengths || '') + '</textarea></div>' +
+                  '<div class="form-group"><label class="form-label">Kesimpulan tentang kelemahan yang utama</label><textarea id="vd-conc-weak" class="form-textarea" style="min-height:90px;" placeholder="Uraikan kelemahan utama yang perlu diperbaiki...">' + escapeHtml(sub.conclusion_weaknesses || '') + '</textarea></div>' +
+                  '<div class="form-group"><label class="form-label">Rekomendasi (Berdasarkan hasil evaluasi yang telah dilaksanakan bahwa sekolah ini...)</label><textarea id="vd-conc-rec" class="form-textarea" style="min-height:95px;" placeholder="Tuliskan rekomendasi tindak lanjut untuk kepala sekolah dan satuan pendidikan...">' + escapeHtml(sub.recommendation_note || '') + '</textarea></div>' +
+                  '<div class="form-group" style="margin-bottom:0;"><label class="form-label">Catatan Lain</label><textarea id="vd-conc-other" class="form-textarea" style="min-height:70px;" placeholder="Catatan tambahan (opsional)...">' + escapeHtml(sub.other_notes || '') + '</textarea></div>' +
+                '</div>' +
+                '<div class="card-footer">' +
+                  '<button type="button" class="btn btn-primary" id="btn-vd-save-conc">' + Icons.get('save', 15) + '<span>Simpan Kesimpulan &amp; Rekomendasi</span></button>' +
+                '</div>' +
+              '</div>';
+
+            document.getElementById('btn-vd-save-conc').addEventListener('click', async function () {
+              const btn = this;
+              UI.setButtonLoading(btn, true, 'Menyimpan...');
+              try {
+                await ApiClient.call('VERIFY.SAVE_CONCLUSION', {
+                  school_id: VerificationDetailView._state.schoolId,
+                  conclusion_strengths: document.getElementById('vd-conc-str').value.trim(),
+                  conclusion_weaknesses: document.getElementById('vd-conc-weak').value.trim(),
+                  recommendation_note: document.getElementById('vd-conc-rec').value.trim(),
+                  other_notes: document.getElementById('vd-conc-other').value.trim()
+                });
+                Toast.success('Kesimpulan & Rekomendasi berhasil disimpan.');
+                await VerificationDetailView.loadDetail();
+              } catch (err) {
+                Toast.error((err && err.message) || 'Gagal menyimpan kesimpulan.');
+              } finally {
+                UI.setButtonLoading(btn, false);
+              }
+            });
           } else {
             const hist = d.history || [];
+
             box.innerHTML =
               '<div class="card">' +
                 '<div class="card-header"><div class="card-title">' + Icons.get('clock', 18) + '<span>Riwayat Perubahan Status Pengajuan &amp; Verifikasi</span></div></div>' +
@@ -10238,16 +10404,27 @@
 
                 '<div class="verify-panel-box" style="margin-top:0;margin-bottom:16px;">' +
                   '<div style="font-size:12px;font-weight:700;color:var(--navy-900);text-transform:uppercase;margin-bottom:6px;">Jawaban &amp; Catatan Operator</div>' +
-                  '<div style="font-size:13px;margin-bottom:6px;">Status Isian: ' + UI.statusBadge(resp.availability_status || 'BELUM_DIISI') + ' &bull; Skor Mandiri: <strong>' + (resp.self_score || '-') + ' / 4</strong></div>' +
+                  '<div style="font-size:13px;margin-bottom:6px;">Status Isian: ' + UI.statusBadge(resp.availability_status || 'BELUM_DIISI') + ' &bull; Skor Mandiri: <strong>' + (resp.self_score || '-') + ' / 5</strong> &bull; Skor Pengawas: <strong>' + (resp.supervisor_score || '-') + ' / 5</strong></div>' +
                   '<div style="font-size:13.5px;color:var(--text-primary);white-space:pre-wrap;background:var(--surface);padding:10px 12px;border-radius:var(--radius-sm);border:1px solid var(--border);">' + escapeHtml(resp.operator_note || '(Operator tidak menambahkan catatan uraian)') + '</div>' +
                 '</div>' +
 
                 '<div class="form-section-title">1. Pemeriksaan Dokumen Bukti per Tagihan</div>' +
                 (billingsHtml || '<p style="color:var(--text-muted);font-size:13px;">Tidak ada tagihan pada indikator ini.</p>') +
 
-                '<div class="form-section-title">2. Keputusan Verifikasi Indikator #' + ind.indicator_number + '</div>' +
+                '<div class="form-section-title">2. Keputusan Verifikasi &amp; Skor Keterlaksanaan Indikator #' + ind.indicator_number + '</div>' +
                 '<div class="verify-panel-box">' +
-                  '<div class="form-grid-2">' +
+                  '<div class="form-grid-3">' +
+                    '<div class="form-group" style="margin-bottom:12px;">' +
+                      '<label class="form-label">Skor Keterlaksanaan (1–5) <span class="req">*</span></label>' +
+                      '<select id="vd-ind-score" class="form-select">' +
+                        '<option value="0"' + (Number(resp.supervisor_score || 0) === 0 ? ' selected' : '') + '>-- Pilih Skor (1–5) --</option>' +
+                        '<option value="1"' + (Number(resp.supervisor_score || 0) === 1 ? ' selected' : '') + '>1 — Sangat Kurang</option>' +
+                        '<option value="2"' + (Number(resp.supervisor_score || 0) === 2 ? ' selected' : '') + '>2 — Kurang</option>' +
+                        '<option value="3"' + (Number(resp.supervisor_score || 0) === 3 ? ' selected' : '') + '>3 — Cukup</option>' +
+                        '<option value="4"' + (Number(resp.supervisor_score || 0) === 4 ? ' selected' : '') + '>4 — Baik</option>' +
+                        '<option value="5"' + (Number(resp.supervisor_score || 0) === 5 ? ' selected' : '') + '>5 — Sangat Baik</option>' +
+                      '</select>' +
+                    '</div>' +
                     '<div class="form-group" style="margin-bottom:12px;">' +
                       '<label class="form-label">Status Verifikasi Indikator</label>' +
                       '<select id="vd-ind-status" class="form-select">' +
@@ -10259,7 +10436,7 @@
                     '</div>' +
                     '<div class="form-group" style="margin-bottom:12px;">' +
                       '<label class="form-label">Aksi Cepat</label>' +
-                      '<button type="button" class="btn btn-teal btn-block" id="btn-vd-ind-quick-valid">' + Icons.get('checkCircle', 15) + '<span>Validkan Indikator &amp; Semua Dokumen</span></button>' +
+                      '<button type="button" class="btn btn-teal btn-block" id="btn-vd-ind-quick-valid">' + Icons.get('checkCircle', 15) + '<span>Validkan &amp; Simpan Skor</span></button>' +
                     '</div>' +
                   '</div>' +
                   '<div class="form-group" style="margin-bottom:12px;">' +
@@ -10323,6 +10500,11 @@
           });
 
           const saveInd = async function (statusVal, noteVal, markDocsValid, btn) {
+            const supScore = Number((document.getElementById('vd-ind-score') || {}).value || 0);
+            if (statusVal === 'VALID' && supScore < 1) {
+              Toast.warning('Mohon pilih Skor Keterlaksanaan (1–5) terlebih dahulu sebelum memvalidasi indikator.');
+              return;
+            }
             if ((statusVal === 'PERLU_REVISI' || statusVal === 'TIDAK_SESUAI') && !noteVal) {
               Toast.warning('Catatan verifikasi wajib diisi untuk status Perlu Revisi atau Tidak Sesuai.');
               return;
@@ -10334,9 +10516,10 @@
                 indicator_id: ind.indicator_id,
                 admin_status: statusVal,
                 admin_note: noteVal,
+                supervisor_score: supScore,
                 mark_docs_valid: Boolean(markDocsValid)
               });
-              Toast.success('Verifikasi Indikator #' + ind.indicator_number + ' berhasil disimpan.');
+              Toast.success('Verifikasi & Skor Indikator #' + ind.indicator_number + ' berhasil disimpan.');
               await VerificationDetailView.loadDetail();
             } catch (err) {
               Toast.error((err && err.message) || 'Gagal menyimpan verifikasi indikator.');
@@ -10519,15 +10702,17 @@
           schoolId: '',
           data: null,
           options: {
-            showDocs: true,
-            showLampiran2: true,
-            showLampiran3: true,
-            showHistory: true
+            showCover: true,
+            showIdentitas: true,
+            showSkor: true,
+            showKesimpulan: true,
+            showLampiran2: false,
+            showLampiran3: false
           }
         },
 
         render: async function (container, params) {
-          const isAdmin = AppState.user.role === 'ADMIN';
+          const isAdminOrSupervisor = AppState.user.role === 'ADMIN' || AppState.user.role === 'PENGAWAS';
           let schoolId = (params && params.school_id) || this._state.schoolId || AppState.activeSchoolId || '';
 
           container.innerHTML =
@@ -10540,9 +10725,9 @@
             '</div>' +
             '<div id="rep-workspace">' + UI.skeletonCards(2) + '</div>';
 
-          if (isAdmin) {
+          if (isAdminOrSupervisor) {
             try {
-              const schRes = await ApiClient.call('SCHOOLS.LIST', {});
+              const schRes = await ApiClient.call('VERIFY.MONITORING_LIST', {});
               const list = schRes.data.items || [];
               if (!schoolId && list.length > 0) schoolId = list[0].school_id;
               const actWrap = document.getElementById('rep-header-actions');
@@ -10562,6 +10747,7 @@
           this._state.schoolId = schoolId;
           await this.loadReport();
         },
+
 
         loadReport: async function () {
           const ws = document.getElementById('rep-workspace');
@@ -10593,205 +10779,244 @@
 
           const h = d.header;
           const s = d.school;
-          const st = d.stats || {};
           const sub = d.submission || {};
           const pol = d.print_policy || {};
           const opt = this._state.options;
-          const isAdmin = AppState.user.role === 'ADMIN';
+          const sc = d.score_summary || {};
+          const conc = d.conclusion || {};
+          const isAdminOrSup = AppState.user.role === 'ADMIN' || AppState.user.role === 'PENGAWAS';
           const canTriggerPrint = pol.can_print_official || pol.can_print_draft_preview;
+          const safeLogo = sanitizeSafeUrl(h.app_logo_url);
 
           let policyBanner = '';
-          if (isAdmin && !pol.can_print_official) {
+          if (isAdminOrSup && !pol.can_print_official) {
             policyBanner =
               '<div class="alert alert-warning no-print" style="margin-bottom:16px;">' +
                 '<span>' + Icons.get('lock', 18) + '</span>' +
                 '<div style="flex:1;"><strong>Cetak Resmi Terkunci:</strong> ' + escapeHtml(pol.print_block_reason) +
-                  ' <button type="button" class="btn btn-secondary btn-sm" id="btn-rep-go-verify" style="margin-left:8px;">Buka Verifikasi Sekolah</button>' +
+                  ' <button type="button" class="btn btn-secondary btn-sm" id="btn-rep-go-verify" style="margin-left:8px;">Buka Verifikasi &amp; Penilaian</button>' +
                 '</div>' +
               '</div>';
-          } else if (!isAdmin) {
+          } else if (!isAdminOrSup) {
             policyBanner =
               '<div class="alert alert-info no-print" style="margin-bottom:16px;">' +
                 '<span>' + Icons.get('shield', 18) + '</span>' +
-                '<div><strong>Mode Pratinjau Draft Operator:</strong> Anda dapat mencetak pratinjau bertanda watermark untuk pengecekan internal sekolah. Laporan resmi tanpa watermark dicetak oleh Administrator setelah pengajuan disetujui.</div>' +
+                '<div><strong>Mode Pratinjau Draft Operator:</strong> Cetak resmi tanpa watermark dilakukan oleh Pengawas / Administrator setelah verifikasi disetujui.</div>' +
               '</div>';
           }
 
-          // Tabel 3 Aspek & 40 Indikator
-          let indTableRows = '';
+          // HALAMAN 1 — COVER (LAPORAN.pdf Hal. 1)
+          const coverHtml = opt.showCover
+            ? '<section class="ekis-cover">' +
+                '<div class="ekis-cover-title">LAPORAN<br>EVALUASI KINERJA SEKOLAH (EKiS)<br>TAHUN ' + escapeHtml(h.evaluation_year) + '</div>' +
+                '<div class="ekis-cover-emblem">' +
+                  (safeLogo ? '<img src="' + escapeHtml(safeLogo) + '" alt="Logo Jawa Timur" />' : Icons.get('shield', 82)) +
+                '</div>' +
+                '<table class="ekis-cover-identity">' +
+                  '<tr><td style="width:130px;">Nama Sekolah</td><td style="width:16px;">:</td><td>' + escapeHtml(s.school_name) + '</td></tr>' +
+                  '<tr><td>NPSN</td><td>:</td><td>' + escapeHtml(s.npsn) + '</td></tr>' +
+                '</table>' +
+                '<div class="ekis-cover-footer">' +
+                  escapeHtml(h.institution_gov) + '<br>' +
+                  escapeHtml(h.institution_dept) + '<br>' +
+                  escapeHtml(h.institution_branch) +
+                  '<div class="ekis-cover-addr">' +
+                    'Kantor Sidoarjo : ' + escapeHtml(h.institution_address) + '<br>' +
+                    escapeHtml(h.institution_address_surabaya || '') +
+                  '</div>' +
+                '</div>' +
+              '</section><div class="report-page-break"></div>'
+            : '';
+
+          // HALAMAN 2 — IDENTITAS SEKOLAH DAN PENILAI (LAPORAN.pdf Hal. 2)
+          const identitasHtml = opt.showIdentitas
+            ? '<div class="report-title-block" style="margin-top:0;">' +
+                '<h1>IDENTITAS SEKOLAH DAN PENILAI</h1>' +
+                '<p style="font-weight:700;color:#0F2744;">TAHUN PENILAIAN ' + escapeHtml(h.evaluation_year) + '</p>' +
+              '</div>' +
+              '<div class="report-sec-heading">A. IDENTITAS SEKOLAH</div>' +
+              '<table class="id-table">' +
+                '<tr><td class="no">1</td><td colspan="2" class="lbl">Nama Sekolah</td><td class="sep">:</td><td class="val">' + escapeHtml(s.school_name) + '</td></tr>' +
+                '<tr><td class="no">2</td><td colspan="2" class="lbl">NPSN</td><td class="sep">:</td><td class="val">' + escapeHtml(s.npsn) + '</td></tr>' +
+                '<tr><td class="no">3</td><td colspan="2" class="lbl">STATUS</td><td class="sep">:</td><td class="val">' + escapeHtml(s.status) + '</td></tr>' +
+                '<tr><td class="no">4</td><td colspan="4" class="lbl"><strong>Alamat Sekolah</strong></td></tr>' +
+                '<tr><td></td><td class="sub">a.</td><td class="lbl">Jalan</td><td class="sep">:</td><td class="val">' + escapeHtml(s.address || '-') + '</td></tr>' +
+                '<tr><td></td><td class="sub">b.</td><td class="lbl">Desa/Kelurahan</td><td class="sep">:</td><td class="val">' + escapeHtml(s.village || '-') + '</td></tr>' +
+                '<tr><td></td><td class="sub">c.</td><td class="lbl">Kecamatan</td><td class="sep">:</td><td class="val">' + escapeHtml(s.district || '-') + '</td></tr>' +
+                '<tr><td></td><td class="sub">d.</td><td class="lbl">Kabupaten/Kota</td><td class="sep">:</td><td class="val">' + escapeHtml(s.city || '-') + '</td></tr>' +
+                '<tr><td></td><td class="sub">e.</td><td class="lbl">Provinsi</td><td class="sep">:</td><td class="val">' + escapeHtml(s.province || '-') + '</td></tr>' +
+                '<tr><td></td><td class="sub">f.</td><td class="lbl">Kode Pos</td><td class="sep">:</td><td class="val">' + escapeHtml(s.postal_code || '-') + '</td></tr>' +
+                '<tr><td></td><td class="sub">g.</td><td class="lbl">Telepon</td><td class="sep">:</td><td class="val">' + escapeHtml(s.school_phone || '-') + '</td></tr>' +
+                '<tr><td></td><td class="sub">h.</td><td class="lbl">Faks.</td><td class="sep">:</td><td class="val">' + escapeHtml(s.school_fax || '-') + '</td></tr>' +
+                '<tr><td></td><td class="sub">i.</td><td class="lbl">e-mail</td><td class="sep">:</td><td class="val">' + escapeHtml(s.school_email || '-') + '</td></tr>' +
+                '<tr><td></td><td class="sub">j.</td><td class="lbl">Website</td><td class="sep">:</td><td class="val">' + escapeHtml(s.school_website || '-') + '</td></tr>' +
+                '<tr><td class="no">5</td><td colspan="4" class="lbl"><strong>Kepala Sekolah</strong></td></tr>' +
+                '<tr><td></td><td class="sub">a.</td><td class="lbl">Nama</td><td class="sep">:</td><td class="val">' + escapeHtml(s.headmaster_name || '-') + '</td></tr>' +
+                '<tr><td></td><td class="sub">b.</td><td class="lbl">Status PNS</td><td class="sep">:</td><td class="val">' + escapeHtml(s.headmaster_pns_status || '-') + '</td></tr>' +
+                '<tr><td></td><td class="sub">c.</td><td class="lbl">NIP</td><td class="sep">:</td><td class="val">' + escapeHtml(s.headmaster_nip || '-') + '</td></tr>' +
+                '<tr><td></td><td class="sub">d.</td><td class="lbl">Pangkat/golongan ruang/TMT</td><td class="sep">:</td><td class="val">' + escapeHtml(s.headmaster_rank || '-') + '</td></tr>' +
+                '<tr><td></td><td class="sub">e.</td><td class="lbl">Jabatan Fungsional</td><td class="sep">:</td><td class="val">' + escapeHtml(s.headmaster_functional_title || '-') + '</td></tr>' +
+                '<tr><td></td><td class="sub">f.</td><td class="lbl">NUPTK</td><td class="sep">:</td><td class="val">' + escapeHtml(s.headmaster_nuptk || '-') + '</td></tr>' +
+                '<tr><td></td><td class="sub">g.</td><td class="lbl">TMT sebagai Kepala Sekolah</td><td class="sep">:</td><td class="val">' + escapeHtml(s.headmaster_tmt_ks || '-') + '</td></tr>' +
+                '<tr><td></td><td class="sub">h.</td><td class="lbl">TMT Kepsek di sekolah ini</td><td class="sep">:</td><td class="val">' + escapeHtml(s.headmaster_tmt_here || '-') + '</td></tr>' +
+                '<tr><td></td><td class="sub">i.</td><td class="lbl">Periode penilaian</td><td class="sep">:</td><td class="val">' + escapeHtml(h.evaluation_year) + '</td></tr>' +
+                '<tr><td class="no">6</td><td colspan="4" class="lbl"><strong>Komite Sekolah</strong></td></tr>' +
+                '<tr><td></td><td class="sub">a.</td><td class="lbl">Nama</td><td class="sep">:</td><td class="val">' + escapeHtml(s.committee_name || '-') + '</td></tr>' +
+                '<tr><td></td><td class="sub">b.</td><td class="lbl">Telp.</td><td class="sep">:</td><td class="val">' + escapeHtml(s.committee_phone || '-') + '</td></tr>' +
+              '</table>' +
+              '<div class="report-sec-heading">B. PENILAI</div>' +
+              '<table class="id-table">' +
+                '<tr><td class="no">1</td><td colspan="4" class="lbl"><strong>Waktu Pelaksanaan</strong></td></tr>' +
+                '<tr><td></td><td class="sub">a.</td><td class="lbl">Tgl. Awal Pemantauan</td><td class="sep">:</td><td class="val">' + escapeHtml(s.monitoring_start_date || '-') + '</td></tr>' +
+                '<tr><td></td><td class="sub">b.</td><td class="lbl">Tgl. Akhir Pemantauan</td><td class="sep">:</td><td class="val">' + escapeHtml(s.monitoring_end_date || '-') + '</td></tr>' +
+                '<tr><td class="no">2</td><td colspan="4" class="lbl"><strong>Pengawas 1</strong></td></tr>' +
+                '<tr><td></td><td class="sub">a.</td><td class="lbl">Nama</td><td class="sep">:</td><td class="val">' + escapeHtml(s.supervisor_name || '-') + '</td></tr>' +
+                '<tr><td></td><td class="sub">b.</td><td class="lbl">NIP</td><td class="sep">:</td><td class="val">' + escapeHtml(s.supervisor_nip || '-') + '</td></tr>' +
+                '<tr><td></td><td class="sub">c.</td><td class="lbl">Pangkat/golongan ruang</td><td class="sep">:</td><td class="val">' + escapeHtml(s.supervisor_rank || '-') + '</td></tr>' +
+                '<tr><td></td><td class="sub">d.</td><td class="lbl">Jabatan</td><td class="sep">:</td><td class="val">' + escapeHtml(s.supervisor_title || '-') + '</td></tr>' +
+                '<tr><td></td><td class="sub">e.</td><td class="lbl">Unit Kerja</td><td class="sep">:</td><td class="val">' + escapeHtml(s.supervisor_unit || '-') + '</td></tr>' +
+                '<tr><td></td><td class="sub">f.</td><td class="lbl">Telp.</td><td class="sep">:</td><td class="val">' + escapeHtml(s.supervisor_phone || '-') + '</td></tr>' +
+                '<tr><td class="no">3</td><td colspan="4" class="lbl"><strong>Pengawas 2</strong></td></tr>' +
+                '<tr><td></td><td class="sub">a.</td><td class="lbl">Nama</td><td class="sep">:</td><td class="val">' + escapeHtml(s.supervisor2_name || '-') + '</td></tr>' +
+                '<tr><td></td><td class="sub">b.</td><td class="lbl">NIP</td><td class="sep">:</td><td class="val">' + escapeHtml(s.supervisor2_nip || '-') + '</td></tr>' +
+                '<tr><td></td><td class="sub">c.</td><td class="lbl">Pangkat/golongan ruang</td><td class="sep">:</td><td class="val">' + escapeHtml(s.supervisor2_rank || '-') + '</td></tr>' +
+                '<tr><td></td><td class="sub">d.</td><td class="lbl">Jabatan</td><td class="sep">:</td><td class="val">' + escapeHtml(s.supervisor2_title || '-') + '</td></tr>' +
+                '<tr><td></td><td class="sub">e.</td><td class="lbl">Unit Kerja</td><td class="sep">:</td><td class="val">' + escapeHtml(s.supervisor2_unit || '-') + '</td></tr>' +
+                '<tr><td></td><td class="sub">f.</td><td class="lbl">Telp.</td><td class="sep">:</td><td class="val">' + escapeHtml(s.supervisor2_phone || '-') + '</td></tr>' +
+              '</table><div class="report-page-break"></div>'
+            : '';
+
+          // HALAMAN 3–6 — PEROLEHAN SKOR 40 INDIKATOR (LAPORAN.pdf Hal. 3–6)
+          let skorRows = '';
           (d.tree || []).forEach(function (asp) {
-            indTableRows += '<tr class="aspect-row"><td colspan="6">ASPEK ' + escapeHtml(asp.code) + ' — ' + escapeHtml(asp.name) + ' (Progres: ' + ((asp.progress && asp.progress.progress_pct) || 0) + '%)</td></tr>';
+            let shownAsp = false;
             (asp.dimensions || []).forEach(function (dim) {
-              indTableRows += '<tr class="dim-row"><td colspan="6">Dimensi ' + escapeHtml(dim.code) + ': ' + escapeHtml(dim.name) + '</td></tr>';
+              let shownDim = false;
               (dim.indicators || []).forEach(function (ind) {
-                const resp = ind.response || {};
-                const billsList = (ind.billings || []).map(function (b) {
-                  const cnt = (b.documents || []).length;
-                  return '<div>&bull; <strong>' + escapeHtml(b.code) + '</strong> ' + escapeHtml(b.title) + ' <em>(' + cnt + ' file — ' + escapeHtml(b.billing_status) + ')</em></div>';
-                }).join('') || escapeHtml(ind.default_evidence_text || '-');
-
-                const statusText = 'Isian: ' + (resp.availability_status || 'BELUM_DIISI') + '<br>Verif: <strong>' + (resp.admin_status || 'MENUNGGU') + '</strong>';
-                const noteParts = [];
-                if (resp.operator_note) noteParts.push('<em>Op:</em> ' + escapeHtml(resp.operator_note));
-                if (resp.admin_note) noteParts.push('<strong>Admin:</strong> ' + escapeHtml(resp.admin_note));
-
-                indTableRows +=
+                const scoreVal = Number((ind.response && ind.response.supervisor_score) || 0);
+                skorRows +=
                   '<tr>' +
                     '<td style="text-align:center;width:30px;"><strong>' + ind.indicator_number + '</strong></td>' +
-                    '<td style="width:17%;"><strong>' + escapeHtml(ind.title) + '</strong></td>' +
-                    '<td style="width:24%;">' + escapeHtml(ind.statement) + '</td>' +
-                    '<td style="width:25%;">' + billsList + '</td>' +
-                    '<td style="width:12%;">' + statusText + '</td>' +
-                    '<td style="width:18%;">' + (noteParts.length ? noteParts.join('<br>') : '-') + '</td>' +
+                    '<td style="width:14%;font-weight:700;">' + (!shownAsp ? escapeHtml(asp.code + '. ' + asp.name) : '') + '</td>' +
+                    '<td style="width:17%;font-weight:600;">' + (!shownDim ? escapeHtml(dim.name) : '') + '</td>' +
+                    '<td style="width:21%;"><strong>' + escapeHtml(ind.title) + '</strong></td>' +
+                    '<td>' + escapeHtml(ind.statement) + '</td>' +
+                    '<td style="text-align:center;width:48px;font-weight:800;font-size:12px;">' + (scoreVal > 0 ? scoreVal : '-') + '</td>' +
                   '</tr>';
+                shownAsp = true;
+                shownDim = true;
               });
             });
           });
 
-          // Ringkasan Dokumen
-          const docsSectionHtml = opt.showDocs
-            ? '<div class="report-sec-heading">IV. Ringkasan Dokumen Bukti yang Diunggah (' + (d.documents_summary || []).length + ' Berkas)</div>' +
-              ((d.documents_summary || []).length === 0
-                ? '<p style="color:#64748B;margin-bottom:12px;">Belum ada berkas bukti yang diunggah.</p>'
-                : '<table class="report-table"><thead><tr><th style="width:30px;">No</th><th style="width:70px;">Ind / Kode</th><th>Nama Dokumen &amp; Tagihan</th><th style="width:65px;">Ukuran</th><th style="width:90px;">Status</th><th>Catatan Admin</th></tr></thead><tbody>' +
-                    d.documents_summary.map(function (doc, i) {
-                      return '<tr><td style="text-align:center;">' + (i + 1) + '</td><td><strong>#' + doc.indicator_number + '</strong><br>' + escapeHtml(doc.billing_code) + '</td><td><strong>' + escapeHtml(doc.original_name) + '</strong><br><small>' + escapeHtml(doc.billing_title) + '</small></td><td>' + escapeHtml(formatFileSize(doc.file_size_bytes)) + '</td><td>' + escapeHtml(doc.doc_status) + '</td><td>' + escapeHtml(doc.admin_note || '-') + '</td></tr>';
-                    }).join('') +
-                  '</tbody></table>')
+          const skorHtml = opt.showSkor
+            ? '<div class="report-title-block" style="margin-top:0;">' +
+                '<h1>PEROLEHAN SKOR<br>EVALUASI AKHIR TAHUN KINERJA SEKOLAH</h1>' +
+              '</div>' +
+              '<table class="id-table" style="margin-bottom:8px;">' +
+                '<tr><td style="width:130px;font-weight:700;">NAMA SEKOLAH</td><td style="width:12px;">:</td><td style="font-weight:700;">' + escapeHtml(s.school_name) + '</td></tr>' +
+                '<tr><td style="font-weight:700;">KAB/KOTA</td><td>:</td><td style="font-weight:700;">' + escapeHtml(s.city || 'SURABAYA') + '</td></tr>' +
+              '</table>' +
+              '<table class="report-table">' +
+                '<thead><tr><th>NO URUT</th><th>ASPEK</th><th>DIMENSI</th><th>INDIKATOR</th><th>PERTANYAAN</th><th style="text-align:center;">SKOR</th></tr></thead>' +
+                '<tbody>' + skorRows + '</tbody>' +
+                '<tfoot><tr><td colspan="5" style="text-align:right;font-size:11.5px;">JUMLAH SKOR</td><td style="text-align:center;font-size:13px;color:#0F2744;">' + (sc.total_score || 0) + '</td></tr></tfoot>' +
+              '</table>' +
+              '<div class="ttd-grid" style="margin-top:16px;">' +
+                '<div class="ttd-box"><div>Pengawas 1</div><div class="ttd-space"></div><div class="ttd-name">' + escapeHtml(s.supervisor_name || '............................................') + '</div><div>NIP. ' + escapeHtml(s.supervisor_nip || '............................................') + '</div></div>' +
+                '<div class="ttd-box"><div>Pengawas 2</div><div class="ttd-space"></div><div class="ttd-name">' + escapeHtml(s.supervisor2_name || '............................................') + '</div><div>NIP. ' + escapeHtml(s.supervisor2_nip || '............................................') + '</div></div>' +
+              '</div><div class="report-page-break"></div>'
             : '';
 
-          // Lampiran 2
+          // HALAMAN 7–8 — KESIMPULAN & REKOMENDASI (LAPORAN.pdf Hal. 7–8)
+          const kesimpulanHtml = opt.showKesimpulan
+            ? '<div class="report-title-block" style="margin-top:0;"><h1>KESIMPULAN &amp; REKOMENDASI</h1></div>' +
+              '<table class="id-table">' +
+                '<tr><td style="width:165px;">Nama Sekolah</td><td style="width:12px;">:</td><td class="val">' + escapeHtml(s.school_name) + '</td></tr>' +
+                '<tr><td>Alamat Sekolah</td><td>:</td><td class="val">' + escapeHtml(s.address || '-') + '</td></tr>' +
+                '<tr><td>Kabupaten/Kota</td><td>:</td><td class="val">' + escapeHtml(s.city || '-') + '</td></tr>' +
+                '<tr><td>Provinsi</td><td>:</td><td class="val">' + escapeHtml(s.province || '-') + '</td></tr>' +
+                '<tr><td>Nama Kepala Sekolah</td><td>:</td><td class="val">' + escapeHtml(s.headmaster_name || '-') + '</td></tr>' +
+              '</table>' +
+              '<div style="font-weight:800;color:#0F2744;margin:8px 0 4px;">Kesimpulan :</div>' +
+              '<div style="font-size:11px;font-weight:700;margin-bottom:3px;">Kesimpulan tentang keunggulan yang utama:</div>' +
+              '<div class="concl-box">' + escapeHtml(conc.strengths || '-') + '</div>' +
+              '<div style="font-size:11px;font-weight:700;margin-bottom:3px;">Kesimpulan tentang kelemahan yang utama:</div>' +
+              '<div class="concl-box">' + escapeHtml(conc.weaknesses || '-') + '</div>' +
+              '<div style="font-weight:800;color:#0F2744;margin:8px 0 4px;">Rekomendasi :</div>' +
+              '<div style="font-size:11px;margin-bottom:3px;">Berdasarkan hasil evaluasi yang telah dilaksanakan bahwa sekolah ini:</div>' +
+              '<div class="concl-box">' + escapeHtml(conc.recommendation || '-') + '</div>' +
+              '<div class="score-highlight-grid">' +
+                '<table class="report-table" style="margin-bottom:0;">' +
+                  '<thead><tr><th style="width:95px;">Predikat</th><th style="width:110px;">Nilai Kinerja</th><th>Catatan Lain</th></tr></thead>' +
+                  '<tbody>' +
+                    '<tr><td><strong>Sangat Baik</strong></td><td>lebih dari 169</td><td rowspan="4" style="white-space:pre-wrap;">' + escapeHtml(conc.other_notes || '-') + '</td></tr>' +
+                    '<tr><td><strong>Baik</strong></td><td>150–169</td></tr>' +
+                    '<tr><td><strong>Cukup</strong></td><td>130–149</td></tr>' +
+                    '<tr><td><strong>Kurang</strong></td><td>kurang dari 130</td></tr>' +
+                  '</tbody>' +
+                '</table>' +
+                '<div class="score-big-box">' +
+                  '<div class="score-big-row"><span style="font-weight:700;">HASIL PENILAIAN</span><strong style="font-size:18px;color:#0F2744;">' + (sc.total_score || 0) + '</strong></div>' +
+                  '<div class="score-big-row"><span style="font-weight:700;">Persentase</span><strong style="font-size:16px;color:#0D7C7B;">' + (sc.percentage || 0) + '%</strong></div>' +
+                  '<div class="score-big-row"><span style="font-weight:700;">PREDIKAT</span><strong style="font-size:14px;color:#0F2744;">' + escapeHtml(sc.predicate || 'Belum Dinilai') + '</strong></div>' +
+                '</div>' +
+              '</div>' +
+              '<div class="ttd-3-grid">' +
+                '<div><div>Menyetujui,</div><div>Kepala Sekolah</div><div class="ttd-space"></div><div class="ttd-name">' + escapeHtml(s.headmaster_name || '....................................') + '</div><div>NIP. ' + escapeHtml(s.headmaster_nip || '....................................') + '</div></div>' +
+                '<div><div>&nbsp;</div><div>Pengawas 1</div><div class="ttd-space"></div><div class="ttd-name">' + escapeHtml(s.supervisor_name || '....................................') + '</div><div>NIP. ' + escapeHtml(s.supervisor_nip || '....................................') + '</div></div>' +
+                '<div><div>' + escapeHtml(h.report_city_label || 'Surabaya') + ', ' + escapeHtml(h.printed_date_label) + '</div><div>Pengawas 2</div><div class="ttd-space"></div><div class="ttd-name">' + escapeHtml(s.supervisor2_name || '....................................') + '</div><div>NIP. ' + escapeHtml(s.supervisor2_nip || '....................................') + '</div></div>' +
+              '</div>' +
+              '<div class="ttd-center-block">' +
+                '<div>Kepala Cabang Dinas Pendidikan</div><div>Wilayah Sidoarjo</div>' +
+                '<div class="ttd-space"></div>' +
+                '<div class="ttd-name">' + escapeHtml(h.branch_head_name || 'Dr. Kiswanto, S.Pd., M.Pd.') + '</div>' +
+                '<div>' + escapeHtml(h.branch_head_rank || 'Pembina Tingkat I (IV/b)') + '</div>' +
+                '<div>NIP ' + escapeHtml(h.branch_head_nip || '196907111993041001') + '</div>' +
+              '</div>'
+            : '';
+
+          // Lampiran 2 & 3 (Opsional saat dicentang)
           const renderCompTable = function (rows, title) {
-            if (!rows || rows.length === 0) {
-              return '<p style="font-weight:700;margin:8px 0 4px;">' + title + '</p><p style="color:#64748B;margin-bottom:8px;">Tidak ada data partisipasi lomba.</p>';
-            }
-            return '<p style="font-weight:700;margin:8px 0 4px;">' + title + '</p>' +
-              '<table class="report-table"><thead><tr><th style="width:28px;">No</th><th>Nama Peserta Didik</th><th style="width:45px;">Kls</th><th style="width:75px;">Jenis</th><th>Nama Lomba</th><th style="width:80px;">Tingkat</th><th>Penyelenggara</th><th>Capaian</th></tr></thead><tbody>' +
-                rows.map(function (c, i) {
-                  return '<tr><td style="text-align:center;">' + (i + 1) + '</td><td>' + escapeHtml(c.student_name) + '</td><td style="text-align:center;">' + escapeHtml(c.grade_level) + '</td><td>' + escapeHtml(c.participation_type) + '</td><td>' + escapeHtml(c.competition_name) + '</td><td>' + escapeHtml(String(c.level || '').replace('_', '/')) + '</td><td>' + escapeHtml(c.organizer || '-') + '</td><td>' + escapeHtml(c.achievement || '-') + '</td></tr>';
-                }).join('') +
-              '</tbody></table>';
+            if (!rows || rows.length === 0) return '<p style="font-weight:700;margin:8px 0 4px;">' + title + '</p><p style="color:#64748B;">Tidak ada data.</p>';
+            return '<p style="font-weight:700;margin:8px 0 4px;">' + title + '</p><table class="report-table"><thead><tr><th>No</th><th>Nama Peserta Didik</th><th>Kls</th><th>Jenis</th><th>Nama Lomba</th><th>Tingkat</th><th>Penyelenggara</th><th>Capaian</th></tr></thead><tbody>' +
+              rows.map(function (c, i) { return '<tr><td style="text-align:center;">' + (i + 1) + '</td><td>' + escapeHtml(c.student_name) + '</td><td style="text-align:center;">' + escapeHtml(c.grade_level) + '</td><td>' + escapeHtml(c.participation_type) + '</td><td>' + escapeHtml(c.competition_name) + '</td><td>' + escapeHtml(String(c.level || '').replace('_', '/')) + '</td><td>' + escapeHtml(c.organizer || '-') + '</td><td>' + escapeHtml(c.achievement || '-') + '</td></tr>'; }).join('') +
+            '</tbody></table>';
           };
-
           const lampiran2Html = opt.showLampiran2
-            ? '<div class="report-page-break"></div>' +
-              '<div class="report-sec-heading">V. Lampiran 2 — Rekap Partisipasi Peserta Didik Pada Lomba Akademik &amp; Non-Akademik</div>' +
-              renderCompTable(d.competitions.akademik, 'I. LOMBA AKADEMIK') +
-              renderCompTable(d.competitions.non_akademik, 'II. LOMBA NON-AKADEMIK')
+            ? '<div class="report-page-break"></div><div class="report-sec-heading">LAMPIRAN 2 — REKAP PARTISIPASI PESERTA DIDIK PADA LOMBA</div>' + renderCompTable(d.competitions.akademik, 'I. LOMBA AKADEMIK') + renderCompTable(d.competitions.non_akademik, 'II. LOMBA NON-AKADEMIK')
             : '';
-
-          // Lampiran 3
           const tn = d.teacher_needs || {};
           const tnt = tn.totals || {};
           const lampiran3Html = opt.showLampiran3
-            ? '<div class="report-sec-heading">VI. Lampiran 3 — Analisis Kebutuhan Guru dan Tenaga Kependidikan (' + (tn.is_negeri ? 'Sekolah Negeri' : 'Opsional Sekolah Swasta') + ')</div>' +
-              ((tn.items || []).length === 0
-                ? '<p style="color:#64748B;margin-bottom:12px;">' + (tn.is_negeri ? 'Data analisis kebutuhan GTK belum diisi.' : 'Sekolah berstatus Swasta (pengisian Lampiran 3 bersifat opsional).') + '</p>'
-                : '<table class="report-table"><thead><tr><th style="width:28px;">No</th><th>Mata Pelajaran</th><th style="width:52px;">Jam</th><th style="width:60px;">Butuh</th><th style="width:45px;">PNS</th><th style="width:45px;">P3K</th><th style="width:45px;">PW</th><th style="width:60px;">Kurang</th><th>Keterangan</th></tr></thead><tbody>' +
-                    tn.items.map(function (g, i) {
-                      return '<tr><td style="text-align:center;">' + (i + 1) + '</td><td>' + escapeHtml(g.subject_name) + '</td><td style="text-align:center;">' + (g.required_hours || 0) + '</td><td style="text-align:center;">' + (g.required_teachers || 0) + '</td><td style="text-align:center;">' + (g.available_pns || 0) + '</td><td style="text-align:center;">' + (g.available_p3k || 0) + '</td><td style="text-align:center;">' + (g.available_pw || 0) + '</td><td style="text-align:center;"><strong>' + (g.shortage_count || 0) + '</strong></td><td>' + escapeHtml(g.remarks || '-') + '</td></tr>';
-                    }).join('') +
-                  '</tbody><tfoot><tr><td colspan="2">Jumlah Total</td><td style="text-align:center;">' + (tnt.required_hours || 0) + '</td><td style="text-align:center;">' + (tnt.required_teachers || 0) + '</td><td style="text-align:center;">' + (tnt.available_pns || 0) + '</td><td style="text-align:center;">' + (tnt.available_p3k || 0) + '</td><td style="text-align:center;">' + (tnt.available_pw || 0) + '</td><td style="text-align:center;">' + (tnt.shortage_count || 0) + '</td><td></td></tr></tfoot></table>')
-            : '';
-
-          // Riwayat Verifikasi
-          const histHtml = opt.showHistory && (d.history || []).length > 0
-            ? '<div class="report-sec-heading">VII. Riwayat Pengajuan &amp; Verifikasi</div>' +
-              '<table class="report-table"><thead><tr><th style="width:120px;">Waktu</th><th style="width:140px;">Perubahan Status</th><th style="width:125px;">Aktor</th><th>Catatan</th></tr></thead><tbody>' +
-                d.history.map(function (it) {
-                  return '<tr><td>' + escapeHtml(formatDateTime(it.created_at)) + '</td><td>' + escapeHtml(it.from_status + ' → ' + it.to_status) + '</td><td>' + escapeHtml(it.actor_name + ' (' + it.actor_role + ')') + '</td><td>' + escapeHtml(it.note || '-') + '</td></tr>';
-                }).join('') +
-              '</tbody></table>'
+            ? '<div class="report-page-break"></div><div class="report-sec-heading">LAMPIRAN 3 — ANALISIS KEBUTUHAN GURU DAN TENAGA KEPENDIDIKAN</div>' +
+              ((tn.items || []).length === 0 ? '<p style="color:#64748B;">Belum ada data GTK.</p>' :
+                '<table class="report-table"><thead><tr><th>No</th><th>Mata Pelajaran</th><th>Jam</th><th>Butuh</th><th>PNS</th><th>P3K</th><th>PW</th><th>Kurang</th><th>Keterangan</th></tr></thead><tbody>' +
+                tn.items.map(function (g, i) { return '<tr><td style="text-align:center;">' + (i + 1) + '</td><td>' + escapeHtml(g.subject_name) + '</td><td style="text-align:center;">' + (g.required_hours || 0) + '</td><td style="text-align:center;">' + (g.required_teachers || 0) + '</td><td style="text-align:center;">' + (g.available_pns || 0) + '</td><td style="text-align:center;">' + (g.available_p3k || 0) + '</td><td style="text-align:center;">' + (g.available_pw || 0) + '</td><td style="text-align:center;"><strong>' + (g.shortage_count || 0) + '</strong></td><td>' + escapeHtml(g.remarks || '-') + '</td></tr>'; }).join('') +
+                '</tbody><tfoot><tr><td colspan="2">Jumlah</td><td style="text-align:center;">' + (tnt.required_hours || 0) + '</td><td style="text-align:center;">' + (tnt.required_teachers || 0) + '</td><td style="text-align:center;">' + (tnt.available_pns || 0) + '</td><td style="text-align:center;">' + (tnt.available_p3k || 0) + '</td><td style="text-align:center;">' + (tnt.available_pw || 0) + '</td><td style="text-align:center;">' + (tnt.shortage_count || 0) + '</td><td></td></tr></tfoot></table>')
             : '';
 
           ws.innerHTML =
             policyBanner +
             '<div class="report-toolbar no-print">' +
               '<div class="report-toggles">' +
-                '<label><input type="checkbox" data-rep-opt="showDocs"' + (opt.showDocs ? ' checked' : '') + ' /> Ringkasan Dokumen</label>' +
-                '<label><input type="checkbox" data-rep-opt="showLampiran2"' + (opt.showLampiran2 ? ' checked' : '') + ' /> Lampiran 2 (Lomba)</label>' +
-                '<label><input type="checkbox" data-rep-opt="showLampiran3"' + (opt.showLampiran3 ? ' checked' : '') + ' /> Lampiran 3 (GTK)</label>' +
-                '<label><input type="checkbox" data-rep-opt="showHistory"' + (opt.showHistory ? ' checked' : '') + ' /> Riwayat Status</label>' +
+                '<label><input type="checkbox" data-rep-opt="showCover"' + (opt.showCover ? ' checked' : '') + ' /> Cover</label>' +
+                '<label><input type="checkbox" data-rep-opt="showIdentitas"' + (opt.showIdentitas ? ' checked' : '') + ' /> Identitas &amp; Penilai</label>' +
+                '<label><input type="checkbox" data-rep-opt="showSkor"' + (opt.showSkor ? ' checked' : '') + ' /> Perolehan Skor (40 Ind)</label>' +
+                '<label><input type="checkbox" data-rep-opt="showKesimpulan"' + (opt.showKesimpulan ? ' checked' : '') + ' /> Kesimpulan &amp; Rekomendasi</label>' +
+                '<label><input type="checkbox" data-rep-opt="showLampiran2"' + (opt.showLampiran2 ? ' checked' : '') + ' /> Lampiran 2</label>' +
+                '<label><input type="checkbox" data-rep-opt="showLampiran3"' + (opt.showLampiran3 ? ' checked' : '') + ' /> Lampiran 3</label>' +
               '</div>' +
               '<div style="display:flex;gap:8px;flex-wrap:wrap;">' +
                 '<button type="button" class="btn btn-secondary btn-sm" id="btn-rep-reload">' + Icons.get('refresh', 15) + '<span>Segarkan</span></button>' +
                 '<button type="button" class="btn btn-primary" id="btn-rep-print"' + (!canTriggerPrint ? ' disabled' : '') + '>' + Icons.get('printer', 16) + '<span>' + (pol.can_print_official ? 'Cetak / Simpan PDF Resmi' : 'Cetak Pratinjau Draft') + '</span></button>' +
               '</div>' +
             '</div>' +
-
             '<div class="report-paper-wrap">' +
               '<article class="report-paper">' +
                 (pol.is_draft_watermark ? '<div class="report-watermark">PRATINJAU DRAFT</div>' : '') +
                 '<div class="report-inner">' +
-                  '<header class="kop-header">' +
-                    '<div class="kop-logo">' + (sanitizeSafeUrl(h.app_logo_url) ? '<img src="' + escapeHtml(sanitizeSafeUrl(h.app_logo_url)) + '" alt="Logo" onerror="this.style.display=\'none\'" />' : Icons.get('shield', 34)) + '</div>' +
-                    '<div class="kop-text">' +
-                      '<div class="kop-gov">' + escapeHtml(h.institution_gov) + '</div>' +
-                      '<div class="kop-dept">' + escapeHtml(h.institution_dept) + '</div>' +
-                      '<div class="kop-branch">' + escapeHtml(h.institution_branch) + '</div>' +
-                      '<div class="kop-addr">' + escapeHtml(h.institution_address) + '</div>' +
-                    '</div>' +
-                  '</header>' +
-
-                  '<div class="report-title-block">' +
-                    '<h1>LAPORAN HASIL EVALUASI KINERJA SEKOLAH (EKiS) TAHUN ' + escapeHtml(h.evaluation_year) + '</h1>' +
-                    '<p>Nomor Dokumen: <strong>' + escapeHtml(h.report_number) + '</strong> &bull; Status Pengajuan: <strong>' + escapeHtml(sub.status || 'BELUM_DIMULAI') + '</strong> &bull; Tanggal Cetak: ' + escapeHtml(h.printed_date_label) + '</p>' +
-                  '</div>' +
-
-                  '<div class="report-sec-heading">I. Identitas Satuan Pendidikan, Kepala Sekolah &amp; Pengawas</div>' +
-                  '<table class="report-meta-table">' +
-                    '<tr><td class="lbl">Nama Sekolah</td><td class="sep">:</td><td class="val"><strong>' + escapeHtml(s.school_name) + '</strong></td><td class="lbl">NPSN</td><td class="sep">:</td><td class="val"><strong>' + escapeHtml(s.npsn) + '</strong></td></tr>' +
-                    '<tr><td class="lbl">Jenjang / Status</td><td class="sep">:</td><td class="val">' + escapeHtml(s.level + ' / ' + s.status) + '</td><td class="lbl">Tahun Evaluasi</td><td class="sep">:</td><td class="val">' + escapeHtml(h.evaluation_year) + '</td></tr>' +
-                    '<tr><td class="lbl">Alamat Lengkap</td><td class="sep">:</td><td class="val">' + escapeHtml(s.address || '-') + '</td><td class="lbl">Kecamatan / Kota</td><td class="sep">:</td><td class="val">' + escapeHtml((s.district || '-') + ', ' + (s.city || '-')) + '</td></tr>' +
-                    '<tr><td class="lbl">Telepon / Email</td><td class="sep">:</td><td class="val">' + escapeHtml((s.school_phone || '-') + ' / ' + (s.school_email || '-')) + '</td><td class="lbl">Operator Sekolah</td><td class="sep">:</td><td class="val">' + escapeHtml(s.operator_name || '-') + '</td></tr>' +
-                    '<tr><td class="lbl">Kepala Sekolah</td><td class="sep">:</td><td class="val"><strong>' + escapeHtml(s.headmaster_name || '-') + '</strong></td><td class="lbl">NIP Kepala Sekolah</td><td class="sep">:</td><td class="val">' + escapeHtml(s.headmaster_nip || '-') + '</td></tr>' +
-                    '<tr><td class="lbl">Pengawas Pembina</td><td class="sep">:</td><td class="val"><strong>' + escapeHtml(s.supervisor_name || '-') + '</strong></td><td class="lbl">NIP Pengawas</td><td class="sep">:</td><td class="val">' + escapeHtml(s.supervisor_nip || '-') + '</td></tr>' +
-                  '</table>' +
-
-                  '<div class="report-sec-heading">II. Data Rombongan Belajar, Peserta Didik &amp; Ringkasan Progres Evaluasi</div>' +
-                  '<div class="report-kpi-row">' +
-                    '<div class="report-kpi-box"><span>Progres Total</span><strong>' + (st.overall_progress_pct || 0) + '%</strong></div>' +
-                    '<div class="report-kpi-box"><span>Indikator Lengkap</span><strong>' + (st.completed_indicators || 0) + ' / ' + (st.total_indicators || 0) + '</strong></div>' +
-                    '<div class="report-kpi-box"><span>Bukti Wajib Diunggah</span><strong>' + (st.uploaded_required_billings || 0) + ' / ' + (st.total_required_billings || 0) + '</strong></div>' +
-                    '<div class="report-kpi-box"><span>Total Berkas Drive</span><strong>' + (st.total_documents || 0) + ' file</strong></div>' +
-                  '</div>' +
-
-                  '<table class="report-table"><thead><tr><th>Kelas</th><th style="width:28%;text-align:center;">Jumlah Rombel</th><th style="width:28%;text-align:center;">Jumlah Siswa</th></tr></thead><tbody>' +
-                    (d.student_data.rows || []).map(function (r) {
-                      return '<tr><td>Kelas ' + escapeHtml(r.grade_level) + '</td><td style="text-align:center;">' + r.rombel_count + '</td><td style="text-align:center;">' + r.student_count + '</td></tr>';
-                    }).join('') +
-                  '</tbody><tfoot><tr><td>Jumlah Total</td><td style="text-align:center;">' + (d.student_data.total_rombel || 0) + '</td><td style="text-align:center;">' + (d.student_data.total_students || 0) + '</td></tr></tfoot></table>' +
-
-                  (sub.admin_summary_note
-                    ? '<div style="padding:8px 10px;border:1px solid #CBD5E1;background:#F8FAFC;margin-bottom:12px;font-size:11px;"><strong>Catatan Ringkasan Verifikasi Administrator:</strong> ' + escapeHtml(sub.admin_summary_note) + '</div>'
-                    : '') +
-
-                  '<div class="report-sec-heading">III. Hasil Evaluasi 3 Aspek &amp; ' + (st.total_indicators || 40) + ' Indikator EKiS ' + escapeHtml(h.evaluation_year) + '</div>' +
-                  '<table class="report-table"><thead><tr><th>No</th><th>Indikator</th><th>Pernyataan</th><th>Daftar Tagihan &amp; Bukti</th><th>Status</th><th>Catatan / Verifikasi</th></tr></thead><tbody>' +
-                    indTableRows +
-                  '</tbody></table>' +
-
-                  docsSectionHtml +
-                  lampiran2Html +
-                  lampiran3Html +
-                  histHtml +
-
-                  '<div class="ttd-grid">' +
-                    '<div class="ttd-box">' +
-                      '<div>Mengetahui,</div>' +
-                      '<div>Pengawas Sekolah</div>' +
-                      '<div class="ttd-space"></div>' +
-                      '<div class="ttd-name">' + escapeHtml(s.supervisor_name || '............................................') + '</div>' +
-                      '<div>NIP. ' + escapeHtml(s.supervisor_nip || '............................................') + '</div>' +
-                    '</div>' +
-                    '<div class="ttd-box">' +
-                      '<div>' + escapeHtml(h.report_city_label || 'Surabaya') + ', ' + escapeHtml(h.printed_date_label) + '</div>' +
-                      '<div>Kepala Sekolah</div>' +
-                      '<div class="ttd-space"></div>' +
-                      '<div class="ttd-name">' + escapeHtml(s.headmaster_name || '............................................') + '</div>' +
-                      '<div>NIP. ' + escapeHtml(s.headmaster_nip || '............................................') + '</div>' +
-                    '</div>' +
-                  '</div>' +
+                  coverHtml + identitasHtml + skorHtml + kesimpulanHtml + lampiran2Html + lampiran3Html +
                 '</div>' +
               '</article>' +
             '</div>';
@@ -10803,18 +11028,9 @@
             });
           });
           const goVerBtn = document.getElementById('btn-rep-go-verify');
-          if (goVerBtn) {
-            goVerBtn.addEventListener('click', function () {
-              Router.navigate('verification-detail', { school_id: ReportPreviewView._state.schoolId });
-            });
-          }
-          document.getElementById('btn-rep-reload').addEventListener('click', function () {
-            ReportPreviewView.loadReport();
-          });
-          document.getElementById('btn-rep-print').addEventListener('click', function () {
-            if (!canTriggerPrint) return;
-            window.print();
-          });
+          if (goVerBtn) goVerBtn.addEventListener('click', function () { Router.navigate('verification-detail', { school_id: ReportPreviewView._state.schoolId }); });
+          document.getElementById('btn-rep-reload').addEventListener('click', function () { ReportPreviewView.loadReport(); });
+          document.getElementById('btn-rep-print').addEventListener('click', function () { if (canTriggerPrint) window.print(); });
         }
       };
 
