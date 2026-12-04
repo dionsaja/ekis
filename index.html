@@ -2455,7 +2455,7 @@
   <div id="global-loader" class="global-loader hidden" role="status" aria-live="polite">
     <div class="global-loader-card">
       <span class="spinner spinner-dark" style="width:22px;height:22px;"></span>
-      <span id="global-loader-text">Memuat aplikasi EKiS 2026...</span>
+      <span id="global-loader-text">Memuat aplikasi EKiS...</span>
     </div>
   </div>
 
@@ -4572,7 +4572,7 @@
        * ===================================================================== */
       const AuthController = {
         boot: async function () {
-          UI.setGlobalLoading(true, 'Menghubungkan ke sistem EKiS 2026...');
+          UI.setGlobalLoading(true, 'Menghubungkan ke sistem EKiS...');
           applyPublicConfigToUi(AppState.publicConfig);
 
           // 1. Muat konfigurasi publik jika di GAS runtime
