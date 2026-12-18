@@ -3534,13 +3534,13 @@
             items: [
               { route: 'admin-dashboard', label: 'Dashboard Pengawas', icon: 'dashboard', live: true },
               { route: 'monitoring', label: 'Monitoring Evaluasi', icon: 'barChart', live: true },
-              { route: 'verifications', label: 'Verifikasi & Skor 1–5', icon: 'checkCircle', live: true }
+              { route: 'verifications', label: 'Verifikasi dan Skoring', icon: 'checkCircle', live: true }
             ]
           },
           {
             section: 'Laporan & Akun',
             items: [
-              { route: 'report-preview', label: 'Laporan EKiS & Cetak PDF', icon: 'printer', live: true },
+              { route: 'report-preview', label: 'Laporan EKiS', icon: 'printer', live: true },
               { route: 'profile', label: 'Profil Pengguna', icon: 'user', live: true }
             ]
           }
@@ -9708,7 +9708,7 @@
             '<div class="page-header">' +
               '<div>' +
                 '<h1 class="page-title">Verifikasi Pengajuan EKiS ' + escapeHtml(AppState.publicConfig.evaluation_year || '2026') + '</h1>' +
-                '<p class="page-desc">Periksa pengajuan sekolah, validasi 40 indikator &amp; dokumen bukti Google Drive, kembalikan revisi, atau setujui final.</p>' +
+                '<p class="page-desc">Periksa pengajuan sekolah, validasi indikator &amp; dokumen bukti, kembalikan revisi, atau setujui final.</p>' +
               '</div>' +
               '<div class="page-actions">' +
                 '<button type="button" class="btn btn-secondary" id="btn-vq-refresh">' + Icons.get('refresh', 16) + '<span>Segarkan Antrean</span></button>' +
@@ -10751,7 +10751,7 @@
             this._state.data = res.data;
             this.drawReport();
           } catch (err) {
-            ws.innerHTML = UI.errorState('Gagal Menyusun Laporan EKiS 2026', (err && err.message) || '', 'retry-rep');
+            ws.innerHTML = UI.errorState('Gagal Menyusun Laporan EKiS', (err && err.message) || '', 'retry-rep');
             const rb = document.getElementById('retry-rep');
             if (rb) rb.addEventListener('click', function () { ReportPreviewView.loadReport(); });
           }
