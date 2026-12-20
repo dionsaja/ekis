@@ -3868,10 +3868,7 @@
               }).join('');
             };
 
-            const sh = health.sheets || {};
-            const sheetRows = Object.keys(sh).map(function (name, idx) {
-              return { no: idx + 1, sheet_name: name, rows: sh[name].rows || 0, status: sh[name].exists ? 'HEALTHY' : 'MISSING' };
-            });
+            
 
             body.innerHTML =
               '<div class="kpi-grid">' +
@@ -3942,16 +3939,19 @@
                 '</div>' +
               '</div>' +
 
-              '<div class="card">' +
-                '<div class="card-header">' +
-                  '<div>' +
-                    '<div class="card-title">' + Icons.get('database', 18) + '<span>Kesehatan Database Google Sheets (' + (health.totalExpectedSheets - (health.missingSheetsCount || 0)) + '/' + (health.totalExpectedSheets || 17) + ' Sheet)</span></div>' +
-                    '<div class="card-subtitle">Spreadsheet: <strong>' + escapeHtml(health.spreadsheetName || '-') + '</strong> &bull; Skema v' + escapeHtml(health.schemaVersion || '1.0.0') + '</div>' +
-                  '</div>' +
-                  '<button type="button" class="btn btn-secondary btn-sm" id="btn-toggle-db-health">Tampilkan Detail 17 Sheet</button>' +
-                '</div>' +
-                '<div id="admin-health-table-wrap" class="hidden"></div>' +
-              '</div>';
+              (AppState.user.role === 'ADMIN'
+                ? '<div class="card">' +
+                    '<div class="card-header">' +
+                      '<div>' +
+                        '<div class="card-title">' + Icons.get('database', 18) + '<span>Kesehatan Database Google Sheets (17 Sheet)</span></div>' +
+                        '<div class="card-subtitle" id="admin-health-sub">Klik tombol di samping untuk memeriksa jumlah baris pada seluruh 17 sheet</div>' +
+                      '</div>' +
+                      '<button type="button" class="btn btn-secondary btn-sm" id="btn-toggle-db-health">Tampilkan Detail 17 Sheet</button>' +
+                    '</div>' +
+                    '<div id="admin-health-table-wrap" class="hidden"></div>' +
+                  '</div>'
+                : '');
+
 
             // Drill-down dari KPI cards & grafik ke halaman Monitoring Evaluasi
             body.querySelectorAll('[data-kpi-sub]').forEach(function (card) {
@@ -3987,22 +3987,37 @@
             const dbWrap = document.getElementById('admin-health-table-wrap');
             let dbTableRendered = false;
             if (toggleDbBtn && dbWrap) {
-              toggleDbBtn.addEventListener('click', function () {
+              toggleDbBtn.addEventListener('click', async function () {
                 const isHidden = dbWrap.classList.toggle('hidden');
                 toggleDbBtn.textContent = isHidden ? 'Tampilkan Detail 17 Sheet' : 'Sembunyikan Detail Sheet';
                 if (!isHidden && !dbTableRendered) {
-                  dbTableRendered = true;
-                  UI.renderDataTable(dbWrap, {
-                    rows: sheetRows,
-                    pageSize: 25,
-                    searchPlaceholder: 'Cari nama sheet database...',
-                    columns: [
-                      { key: 'no', label: 'No' },
-                      { key: 'sheet_name', label: 'Nama Sheet', render: function (r) { return '<code><strong>' + escapeHtml(r.sheet_name) + '</strong></code>'; } },
-                      { key: 'rows', label: 'Jumlah Baris Data', render: function (r) { return '<strong>' + Number(r.rows || 0).toLocaleString('id-ID') + '</strong> baris'; } },
-                      { key: 'status', label: 'Status', render: function (r) { return UI.statusBadge(r.status); } }
-                    ]
-                  });
+                  dbWrap.innerHTML = '<div style="padding:18px;text-align:center;color:var(--text-muted);">Memeriksa 17 sheet database...</div>';
+                  try {
+                    const hRes = await ApiClient.call('SYSTEM.HEALTH', {});
+                    const hData = hRes.data || {};
+                    const subEl = document.getElementById('admin-health-sub');
+                    if (subEl) {
+                      subEl.innerHTML = 'Spreadsheet: <strong>' + escapeHtml(hData.spreadsheetName || '-') + '</strong> &bull; ' + (hData.totalExpectedSheets - (hData.missingSheetsCount || 0)) + '/' + (hData.totalExpectedSheets || 17) + ' Sheet Sehat';
+                    }
+                    const shMap = hData.sheets || {};
+                    const rows17 = Object.keys(shMap).map(function (name, idx) {
+                      return { no: idx + 1, sheet_name: name, rows: shMap[name].rows || 0, status: shMap[name].exists ? 'HEALTHY' : 'MISSING' };
+                    });
+                    dbTableRendered = true;
+                    UI.renderDataTable(dbWrap, {
+                      rows: rows17,
+                      pageSize: 25,
+                      searchPlaceholder: 'Cari nama sheet database...',
+                      columns: [
+                        { key: 'no', label: 'No' },
+                        { key: 'sheet_name', label: 'Nama Sheet', render: function (r) { return '<code><strong>' + escapeHtml(r.sheet_name) + '</strong></code>'; } },
+                        { key: 'rows', label: 'Jumlah Baris Data', render: function (r) { return '<strong>' + Number(r.rows || 0).toLocaleString('id-ID') + '</strong> baris'; } },
+                        { key: 'status', label: 'Status', render: function (r) { return UI.statusBadge(r.status); } }
+                      ]
+                    });
+                  } catch (e) {
+                    dbWrap.innerHTML = UI.errorState('Gagal Memeriksa Kesehatan Database', (e && e.message) || '');
+                  }
                 }
               });
             }
@@ -10468,14 +10483,24 @@
               }
               UI.setButtonLoading(btn, true, 'Menyimpan...');
               try {
-                await ApiClient.call('VERIFY.UPDATE_DOCUMENT', {
+                const vRes = await ApiClient.call('VERIFY.UPDATE_DOCUMENT', {
                   school_id: VerificationDetailView._state.schoolId,
                   document_id: docId,
                   doc_status: stVal,
                   admin_note: noteVal
                 });
+                const localDoc = findDoc(docId);
+                if (localDoc) {
+                  localDoc.doc_status = stVal;
+                  localDoc.admin_note = noteVal;
+                }
+                if (vRes.data && VerificationDetailView._state.data) {
+                  if (vRes.data.submission) VerificationDetailView._state.data.submission = vRes.data.submission;
+                  if (vRes.data.stats) VerificationDetailView._state.data.stats = vRes.data.stats;
+                  if (vRes.data.verify_counts) VerificationDetailView._state.data.verify_counts = vRes.data.verify_counts;
+                }
                 Toast.success('Verifikasi dokumen berhasil disimpan.');
-                await VerificationDetailView.loadDetail();
+                VerificationDetailView.renderWorkspace();
               } catch (err) {
                 Toast.error((err && err.message) || 'Gagal menyimpan verifikasi dokumen.');
               } finally {
@@ -10496,7 +10521,7 @@
             }
             UI.setButtonLoading(btn, true, 'Menyimpan...');
             try {
-              await ApiClient.call('VERIFY.UPDATE_INDICATOR', {
+              const vRes = await ApiClient.call('VERIFY.UPDATE_INDICATOR', {
                 school_id: VerificationDetailView._state.schoolId,
                 indicator_id: ind.indicator_id,
                 admin_status: statusVal,
@@ -10504,8 +10529,24 @@
                 supervisor_score: supScore,
                 mark_docs_valid: Boolean(markDocsValid)
               });
+              ind.response = Object.assign({}, ind.response, {
+                admin_status: statusVal,
+                admin_note: noteVal,
+                supervisor_score: supScore
+              });
+              if (markDocsValid) {
+                (ind.billings || []).forEach(function (b) {
+                  (b.documents || []).forEach(function (dc) { dc.doc_status = 'VALID'; });
+                });
+              }
+              if (vRes.data && VerificationDetailView._state.data) {
+                if (vRes.data.submission) VerificationDetailView._state.data.submission = vRes.data.submission;
+                if (vRes.data.stats) VerificationDetailView._state.data.stats = vRes.data.stats;
+                if (vRes.data.verify_counts) VerificationDetailView._state.data.verify_counts = vRes.data.verify_counts;
+                if (vRes.data.score_summary) VerificationDetailView._state.data.score_summary = vRes.data.score_summary;
+              }
               Toast.success('Verifikasi & Skor Indikator #' + ind.indicator_number + ' berhasil disimpan.');
-              await VerificationDetailView.loadDetail();
+              VerificationDetailView.renderWorkspace();
             } catch (err) {
               Toast.error((err && err.message) || 'Gagal menyimpan verifikasi indikator.');
             } finally {
