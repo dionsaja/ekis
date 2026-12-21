@@ -2416,37 +2416,106 @@
     }
 
     /* ==================== PRINT LAYOUT FOUNDATION ==================== */
+    /* Pembatas halaman yang rapi di layar preview & saat cetak */
+    .report-section {
+      display: block;
+    }
+    .report-section + .report-section {
+      margin-top: 24px;
+      padding-top: 24px;
+      border-top: 2px dashed #CBD5E1;
+    }
+
+    /* ==================== PRINT LAYOUT FOUNDATION ==================== */
     @page {
       size: A4 portrait;
       margin: 13mm 12mm;
     }
 
     @media print {
-      html, body {
-        background: #FFFFFF !important;
-        color: #000000 !important;
+      * {
         -webkit-print-color-adjust: exact !important;
         print-color-adjust: exact !important;
+      }
+      ::-webkit-scrollbar {
+        display: none !important;
+        width: 0 !important;
+        height: 0 !important;
+      }
+      html, body {
+        display: block !important;
+        width: auto !important;
+        height: auto !important;
+        min-height: 0 !important;
+        max-height: none !important;
+        overflow: visible !important;
+        overflow-x: visible !important;
+        overflow-y: visible !important;
+        background: #FFFFFF !important;
+        color: #000000 !important;
+        margin: 0 !important;
+        padding: 0 !important;
       }
       .app-sidebar, .app-topbar, .sidebar-backdrop, .toast-container,
       .modal-backdrop, .global-loader, .no-print, .page-header, .report-toolbar {
         display: none !important;
       }
-      .app-main { margin-left: 0 !important; }
-      .app-content { max-width: none !important; padding: 0 !important; margin: 0 !important; }
-      .report-paper-wrap { overflow: visible !important; padding: 0 !important; }
-      .report-paper {
-        max-width: none !important;
+      .app-shell, .app-main, .app-content, #rep-workspace,
+      .report-paper-wrap, .report-paper, .report-inner {
+        display: block !important;
+        position: static !important;
         width: 100% !important;
+        max-width: none !important;
+        height: auto !important;
+        min-height: 0 !important;
+        max-height: none !important;
+        overflow: visible !important;
+        margin: 0 !important;
+        padding: 0 !important;
         border: none !important;
         box-shadow: none !important;
-        padding: 0 !important;
-        margin: 0 !important;
         border-radius: 0 !important;
       }
-      .card { box-shadow: none !important; border: 1px solid #CBD5E1 !important; }
+      .report-section {
+        display: block !important;
+        overflow: visible !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        border-top: none !important;
+      }
+      .report-section + .report-section {
+        break-before: page !important;
+        page-break-before: always !important;
+      }
+      .report-page-break {
+        display: block !important;
+        height: 1px !important;
+        break-before: page !important;
+        page-break-before: always !important;
+      }
+      .ekis-cover {
+        min-height: 248mm !important;
+        height: auto !important;
+        box-sizing: border-box !important;
+      }
+      .report-watermark {
+        position: fixed !important;
+        top: 45% !important;
+        left: 50% !important;
+      }
+      .card {
+        box-shadow: none !important;
+        border: 1px solid #CBD5E1 !important;
+        overflow: visible !important;
+      }
+      .ttd-space {
+        height: 52px !important;
+      }
       thead { display: table-header-group; }
-      tr, .ttd-grid, .report-sec-heading { break-inside: avoid; page-break-inside: avoid; }
+      tr, .ttd-grid, .ttd-3-grid, .ttd-center-block, .score-highlight-grid, .report-sec-heading {
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
+      }
     }
   </style>
 </head>
@@ -10851,7 +10920,7 @@
                     escapeHtml(h.institution_address_surabaya || '') +
                   '</div>' +
                 '</div>' +
-              '</section><div class="report-page-break"></div>'
+              '</section>'
             : '';
 
           // HALAMAN 2 — IDENTITAS SEKOLAH DAN PENILAI (LAPORAN.pdf Hal. 2)
@@ -10909,7 +10978,7 @@
                 '<tr><td></td><td class="sub">d.</td><td class="lbl">Jabatan</td><td class="sep">:</td><td class="val">' + escapeHtml(s.supervisor2_title || '-') + '</td></tr>' +
                 '<tr><td></td><td class="sub">e.</td><td class="lbl">Unit Kerja</td><td class="sep">:</td><td class="val">' + escapeHtml(s.supervisor2_unit || '-') + '</td></tr>' +
                 '<tr><td></td><td class="sub">f.</td><td class="lbl">Telp.</td><td class="sep">:</td><td class="val">' + escapeHtml(s.supervisor2_phone || '-') + '</td></tr>' +
-              '</table><div class="report-page-break"></div>'
+              '</table>'
             : '';
 
           // HALAMAN 3–6 — PEROLEHAN SKOR 40 INDIKATOR (LAPORAN.pdf Hal. 3–6)
@@ -10951,7 +11020,7 @@
               '<div class="ttd-grid" style="margin-top:16px;">' +
                 '<div class="ttd-box"><div>Pengawas 1</div><div class="ttd-space"></div><div class="ttd-name">' + escapeHtml(s.supervisor_name || '............................................') + '</div><div>NIP. ' + escapeHtml(s.supervisor_nip || '............................................') + '</div></div>' +
                 '<div class="ttd-box"><div>Pengawas 2</div><div class="ttd-space"></div><div class="ttd-name">' + escapeHtml(s.supervisor2_name || '............................................') + '</div><div>NIP. ' + escapeHtml(s.supervisor2_nip || '............................................') + '</div></div>' +
-              '</div><div class="report-page-break"></div>'
+              '</div>'
             : '';
 
           // HALAMAN 7–8 — KESIMPULAN & REKOMENDASI (LAPORAN.pdf Hal. 7–8)
@@ -11010,12 +11079,12 @@
             '</tbody></table>';
           };
           const lampiran2Html = opt.showLampiran2
-            ? '<div class="report-page-break"></div><div class="report-sec-heading">LAMPIRAN 2 — REKAP PARTISIPASI PESERTA DIDIK PADA LOMBA</div>' + renderCompTable(d.competitions.akademik, 'I. LOMBA AKADEMIK') + renderCompTable(d.competitions.non_akademik, 'II. LOMBA NON-AKADEMIK')
+            ? '<div class="report-sec-heading">LAMPIRAN 2 — REKAP PARTISIPASI PESERTA DIDIK PADA LOMBA</div>' + renderCompTable(d.competitions.akademik, 'I. LOMBA AKADEMIK') + renderCompTable(d.competitions.non_akademik, 'II. LOMBA NON-AKADEMIK')
             : '';
           const tn = d.teacher_needs || {};
           const tnt = tn.totals || {};
           const lampiran3Html = opt.showLampiran3
-            ? '<div class="report-page-break"></div><div class="report-sec-heading">LAMPIRAN 3 — ANALISIS KEBUTUHAN GURU DAN TENAGA KEPENDIDIKAN</div>' +
+            ? '<div class="report-sec-heading">LAMPIRAN 3 — ANALISIS KEBUTUHAN GURU DAN TENAGA KEPENDIDIKAN</div>' +
               ((tn.items || []).length === 0 ? '<p style="color:#64748B;">Belum ada data GTK.</p>' :
                 '<table class="report-table"><thead><tr><th>No</th><th>Mata Pelajaran</th><th>Jam</th><th>Butuh</th><th>PNS</th><th>P3K</th><th>PW</th><th>Kurang</th><th>Keterangan</th></tr></thead><tbody>' +
                 tn.items.map(function (g, i) { return '<tr><td style="text-align:center;">' + (i + 1) + '</td><td>' + escapeHtml(g.subject_name) + '</td><td style="text-align:center;">' + (g.required_hours || 0) + '</td><td style="text-align:center;">' + (g.required_teachers || 0) + '</td><td style="text-align:center;">' + (g.available_pns || 0) + '</td><td style="text-align:center;">' + (g.available_p3k || 0) + '</td><td style="text-align:center;">' + (g.available_pw || 0) + '</td><td style="text-align:center;"><strong>' + (g.shortage_count || 0) + '</strong></td><td>' + escapeHtml(g.remarks || '-') + '</td></tr>'; }).join('') +
@@ -11042,7 +11111,10 @@
               '<article class="report-paper">' +
                 (pol.is_draft_watermark ? '<div class="report-watermark">PRATINJAU DRAFT</div>' : '') +
                 '<div class="report-inner">' +
-                  coverHtml + identitasHtml + skorHtml + kesimpulanHtml + lampiran2Html + lampiran3Html +
+                  [coverHtml, identitasHtml, skorHtml, kesimpulanHtml, lampiran2Html, lampiran3Html]
+                    .filter(Boolean)
+                    .map(function (sec) { return '<div class="report-section">' + sec + '</div>'; })
+                    .join('') +
                 '</div>' +
               '</article>' +
             '</div>';
